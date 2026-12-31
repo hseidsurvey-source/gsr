@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Safety Rules IDSurvey Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter+Tight:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Rancangan: rambu keselamatan. Pelat nomor emas, pita kuning-hitam, warna tanda ISO (biru wajib, merah larangan, hijau aman). Satu kolom di HP, dua kolom di layar lebar. */
+:root{color-scheme:dark;--paper:#06080b;--card:#0f141a;--ink:#f2f5ee;--muted:#9aa7a1;--line:#222c34;--gold:#d4ff1f;--gold-ink:#0a1000;--ok:#3ec28a;--no:#ff6b78;--info:#5aa9ff;--navy:#04060a;--on-navy:#f2f5ee;--video:#04060a;
+--display:"Barlow Condensed","Arial Narrow",sans-serif;--hd:"Inter Tight","Public Sans",system-ui,sans-serif;--body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--navy);color:var(--ink);font-family:var(--body);line-height:1.55}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Golden Safety Rules IDSurvey Group: gaya halaman. Token warna ada di index.html. */
+*{box-sizing:border-box}
+h1,h2,h3,p,ul,ol{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--gold-ink);padding:8px 14px;z-index:50;font-weight:700}
+.skip:focus{left:8px;top:8px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+main{display:block;outline:none;min-height:60vh}
+
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--on-navy)}
+.top-row{max-width:1100px;margin:0 auto;padding:10px 16px 6px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:.04em;background:var(--gold);color:var(--gold-ink);padding:2px 8px;border-radius:3px;line-height:1.2}
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-text b{font-family:var(--display);font-weight:700;font-size:1.2rem;letter-spacing:.06em;text-transform:uppercase}
+.brand-text i{font-style:normal;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.nav{display:flex;gap:4px}
+.nav a{text-decoration:none;font-weight:600;font-size:.9rem;padding:6px 12px;border-radius:999px;color:var(--on-navy);opacity:.82}
+.nav a:hover{opacity:1;background:rgba(255,255,255,.1)}
+.nav a[aria-current="page"]{opacity:1;background:var(--gold);color:var(--gold-ink)}
+.ent-row{max-width:1100px;margin:0 auto;padding:4px 16px 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ent-label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.ent{display:flex;gap:6px;flex-wrap:wrap}
+.ent button{border:1.5px solid rgba(255,255,255,.35);background:transparent;color:var(--on-navy);padding:4px 14px;border-radius:999px;font-weight:600;font-size:.85rem;cursor:pointer;min-height:32px}
+.ent button:hover{border-color:var(--gold)}
+.ent button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.tape{height:10px;background:repeating-linear-gradient(-45deg,var(--gold) 0 14px,#14110a 14px 28px)}
+
+/* Hero */
+.hero{padding:28px 0 8px}
+.hero h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(2.4rem,8vw,4.6rem);line-height:1.04;letter-spacing:.01em;max-width:14ch}
+.hero h1 em{font-style:normal;background:var(--gold);color:var(--gold-ink);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p.lead{margin-top:14px;max-width:56ch;font-size:1.05rem;color:var(--muted)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:.9rem;color:var(--muted)}
+.stats b{font-family:var(--display);font-size:1.6rem;color:var(--ink);margin-right:4px;font-weight:700}
+.notice{margin:18px 0 0;border:1.5px dashed var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);padding:10px 14px;border-radius:8px;font-size:.88rem}
+.notice b{font-weight:700}
+.search{margin:22px 0 4px;display:flex;gap:8px}
+.search input,.field input,.field select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;min-height:48px}
+.search input:focus,.field input:focus,.field select:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--ink)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 12px}
+.sec-h h2{font-family:var(--display);font-weight:700;font-size:1.7rem;text-transform:uppercase;letter-spacing:.03em}
+.sec-h span{font-size:.85rem;color:var(--muted)}
+
+/* Kartu aturan */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;padding:0;list-style:none}
+.card{display:grid;grid-template-columns:auto 1fr;background:var(--card);border:1.5px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;height:100%;transition:transform .15s,border-color .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.plate{background:var(--gold);color:var(--gold-ink);font-family:var(--display);font-weight:700;font-size:2.8rem;line-height:1;width:64px;display:flex;align-items:flex-start;justify-content:center;padding-top:12px}
+.card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tag svg{width:18px;height:18px;flex:none}
+.card h3{font-size:1.1rem;line-height:1.25;font-weight:700}
+.card p{font-size:.9rem;color:var(--muted)}
+.watch{margin-top:auto;padding-top:6px;font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.watch svg{width:16px;height:16px}
+.empty{padding:22px;border:1.5px dashed var(--line);border-radius:10px;color:var(--muted)}
+
+/* Tautan cepat beranda */
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px;padding:0;list-style:none}
+.quick a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;background:var(--navy);color:var(--on-navy);border-radius:10px;text-decoration:none;font-weight:600}
+.quick a span{font-size:.85rem;font-weight:400;opacity:.75;display:block}
+.quick a:hover{outline:3px solid var(--gold)}
+
+/* Halaman rule */
+.crumb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 6px;font-size:.9rem}
+.crumb a{font-weight:600}
+.rule-head{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:8px 0 4px}
+.rule-head .plate{width:84px;height:84px;font-size:4.2rem;padding:0;align-items:center;border-radius:6px}
+.rule-head h1{font-size:clamp(1.35rem,3.6vw,2rem);line-height:1.25;font-weight:700;margin-top:6px;max-width:34ch}
+.meta{margin-top:10px;font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px}
+.rule-grid{display:grid;gap:18px;margin-top:18px}
+@media (min-width:860px){.rule-grid{grid-template-columns:1.25fr 1fr;align-items:start}}
+
+/* Pemutar pratinjau video */
+.player{background:var(--video);color:#f3f4f1;border-radius:10px;overflow:hidden;border:1.5px solid var(--line)}
+.player .tape{height:6px}
+.screen{aspect-ratio:16/9;padding:5% 6%;display:flex;flex-direction:column;justify-content:center;gap:10px;position:relative}
+.screen .lab{align-self:flex-start;background:var(--gold);color:var(--gold-ink);font-family:var(--display);font-weight:700;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;padding:1px 10px;border-radius:3px}
+.screen .txt{font-weight:700;font-size:clamp(1rem,2.9vw,1.55rem);line-height:1.3;max-width:30ch}
+.screen .txt.big{font-family:var(--display);font-size:clamp(1.6rem,5vw,2.8rem);text-transform:uppercase;line-height:1.05}
+.screen ul{margin:0;padding-left:1.1em;font-weight:600;font-size:clamp(.9rem,2.4vw,1.2rem);line-height:1.45}
+.screen .badge{position:absolute;right:10px;top:10px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.35);padding:1px 8px;border-radius:999px;opacity:.8}
+.pbar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.06)}
+.pbtn{width:40px;height:40px;border-radius:50%;border:0;background:var(--gold);color:var(--gold-ink);cursor:pointer;display:grid;place-items:center;flex:none}
+.pbtn svg{width:18px;height:18px}
+.segs{display:flex;gap:6px;flex:1}
+.seg{flex:1;height:26px;background:transparent;border:0;padding:10px 0;cursor:pointer;position:relative}
+.seg::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:rgba(255,255,255,.22);border-radius:3px}
+.seg i{position:absolute;left:0;top:50%;height:6px;margin-top:-3px;background:var(--gold);border-radius:3px;width:0}
+.seg.done i{width:100%}
+.seg.cur i{width:50%}
+.seg.cur.run i{width:0;animation:fill var(--dur,4.2s) linear forwards}
+@keyframes fill{to{width:100%}}
+.pcount{font-size:.78rem;opacity:.75;white-space:nowrap}
+.player video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+
+/* Lakukan / Jangan */
+.lists{display:grid;gap:12px}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:14px 16px}
+.box h2{font-family:var(--display);font-size:1.35rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;font-weight:700}
+.box.do{border-top:6px solid var(--ok)}
+.box.dont{border-top:6px solid var(--no)}
+.box.do h2{color:var(--ok)}
+.box.dont h2{color:var(--no)}
+.ticks{list-style:none;padding:0;display:grid;gap:10px}
+.ticks li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
+.ticks svg{width:22px;height:22px;margin-top:1px}
+.stack{display:grid;gap:14px;margin-top:18px}
+.box h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:700}
+.refs{list-style:none;padding:0;display:grid;gap:8px}
+.refs li{display:grid;gap:2px;padding:8px 0;border-top:1px solid var(--line)}
+.refs li:first-child{border-top:0;padding-top:0}
+.refs b{font-weight:700}
+.refs small,.muted{color:var(--muted);font-size:.85rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:700;font-size:.92rem;cursor:pointer;text-decoration:none;min-height:44px}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+details.script{margin-top:10px}
+details.script summary{cursor:pointer;font-weight:600;font-size:.9rem}
+details.script pre{white-space:pre-wrap;font:inherit;font-size:.85rem;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0 0}
+.contact{border:1.5px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:.9rem}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 10px}
+.pn a{display:block;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;background:var(--card)}
+.pn a:hover{border-color:var(--ink)}
+.pn small{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pn a.next{text-align:right}
+.pn span.none{visibility:hidden}
+
+/* Pustaka standar */
+.filters{display:grid;gap:10px;margin:16px 0 6px}
+@media (min-width:720px){.filters{grid-template-columns:2fr 1fr 1fr}}
+.field label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.std{list-style:none;padding:0;display:grid;gap:10px;margin-top:10px}
+.std li{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px}
+.std .no{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:.04em}
+.std h3{font-size:1rem;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font-size:.74rem;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--muted);text-decoration:none;background:var(--paper)}
+a.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip.ex{border-color:var(--gold);color:var(--ink);background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.linkslot{font-size:.82rem;color:var(--muted)}
+
+/* Kuis */
+.quiz{max-width:720px;margin:0 auto;padding:6px 0 10px}
+.qcount{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin:18px 0 8px}
+.qbar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.qbar i{display:block;height:100%;background:var(--gold)}
+.quiz h2{font-size:1.35rem;line-height:1.3;margin:20px 0 14px;font-weight:700}
+.opts{display:grid;gap:10px;padding:0;list-style:none}
+.opt{width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;min-height:52px;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--card))}
+.why{margin-top:14px;padding:12px 14px;border-left:6px solid var(--gold);background:var(--card);border-radius:0 8px 8px 0}
+.score{font-family:var(--display);font-weight:700;font-size:4.5rem;line-height:1}
+.review{list-style:none;padding:0;display:grid;gap:8px;margin:16px 0}
+.review li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.review svg{width:22px;height:22px}
+.fine{font-size:.82rem;color:var(--muted);margin-top:14px}
+
+/* Footer dan toast */
+.foot{margin-top:40px;background:var(--navy);color:var(--on-navy)}
+.foot-in{padding-top:18px;padding-bottom:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.foot-tag{font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.foot-meta{font-size:.82rem;opacity:.75;max-width:52ch}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+@media (max-width:480px){
+  .plate{width:54px;font-size:2.4rem}
+  .rule-head .plate{width:64px;height:64px;font-size:3.2rem}
+  .rule-head{gap:12px}
+}
+
+@media (max-width:600px){.top{position:static}}
+
+.alias{font-size:.85rem;font-weight:600;color:var(--muted);margin-top:-4px}
+.alias-l{font-size:1rem;font-weight:600;color:var(--muted);margin-top:2px}
+.inti{margin-top:8px;font-size:1.05rem;max-width:52ch}
+.box.def{border-left:6px solid var(--gold)}
+.box.def p{max-width:70ch}
+.fine{font-size:.82rem;color:var(--muted);margin-top:10px}
+@media (min-width:720px){.filters.two{grid-template-columns:2fr 1fr}}
+
+.vplayer video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vcap{margin:8px 0 0;font-size:.85rem}
+.vchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.vchip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:.85rem;min-height:40px}
+.vchip small{color:var(--muted);font-weight:500;margin-left:4px}
+.vchip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.vchip[aria-pressed="true"] small{color:var(--gold-ink)}
+.vlist{list-style:none;padding:0;display:grid;gap:6px}
+.vgrid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.vcard{display:grid;gap:6px;text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:10px;overflow:hidden;position:relative;height:100%;padding-bottom:10px}
+.vcard:hover{border-color:var(--ink)}
+.vcard[aria-current="true"]{border-color:var(--gold);outline:2px solid var(--gold)}
+.vcard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--navy)}
+.vcard .vt{padding:0 10px;font-weight:600;font-size:.92rem;line-height:1.3}
+.vcard .vd{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.72);color:#fff;font-size:.72rem;padding:1px 7px;border-radius:4px}
+@media (min-width:860px){.rule-grid.solo{grid-template-columns:1fr 1fr}}
+.rule-grid.solo{grid-template-columns:1fr}
+.vg{margin:18px 0 8px;font-family:"Barlow Condensed",sans-serif;font-size:1.1rem;letter-spacing:.03em;text-transform:uppercase}
+.hv{max-width:760px}
+button.vcard{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+.vcard[aria-pressed="true"]{border-color:var(--gold);outline:2px solid var(--gold)}
+
+
+/* ===== Sinematik: gelap, hi-vis, foto penuh ===== */
+body{background:var(--paper)}
+main.panel{background:none;border-radius:0;margin:0;width:auto;max-width:none;padding:0}
+main:focus,main:focus-visible{outline:none}
+.in{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:30;background:rgba(5,7,10,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);border-bottom:1px solid rgba(255,255,255,.07)}
+.top-row{max-width:1240px;margin:0 auto;padding:12px 20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;flex-wrap:nowrap}
+.top .nav{gap:2px;justify-self:start}
+.top .nav a{font-family:var(--hd);font-weight:500;font-size:.9rem;padding:6px 12px;border-radius:999px;color:var(--ink);opacity:.8}
+.top .nav a:hover{opacity:1;background:rgba(255,255,255,.08)}
+.top .nav a[aria-current="page"]{background:var(--gold);color:var(--gold-ink);opacity:1}
+.top .brand{justify-self:center}
+.top .brand-mark{background:var(--gold);color:var(--gold-ink)}
+.top .brand-text b{color:var(--ink);font-size:1.05rem}
+.top .brand-text i{color:var(--gold)}
+.top-r{justify-self:end;font-family:var(--hd);font-weight:500;font-size:.9rem;text-decoration:none;color:var(--ink);opacity:.9;border-bottom:1px solid var(--gold);padding-bottom:1px}
+.top-r:hover{color:var(--gold)}
+.top + .tape{display:none}
+@media (max-width:760px){.top-row{grid-template-columns:auto 1fr;gap:8px}.top .brand{order:-1;justify-self:start}.top .brand-text{display:none}.top-r{display:none}.top .nav{justify-self:end}}
+@media (max-width:420px){.top .nav a{padding:6px 8px;font-size:.82rem}}
+
+/* Hero */
+.cine-hero{position:relative;min-height:min(92vh,780px);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:44px 0 26px;background:radial-gradient(900px 520px at 50% 40%,rgba(212,255,31,.14),transparent 62%),linear-gradient(180deg,#0a1420 0%,#06080b 100%)}
+.ch-img{position:absolute;left:50%;top:0;height:100%;width:min(56vw,560px);transform:translateX(-50%);object-fit:cover;object-position:center top;-webkit-mask-image:radial-gradient(ellipse 62% 66% at 50% 44%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 62% 66% at 50% 44%,#000 52%,transparent 100%);opacity:.95}
+.ch-words{position:relative;display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:18px;align-items:start;margin-top:5vh}
+.ch-w{font-family:var(--hd);font-weight:600;font-size:clamp(2.1rem,5.6vw,5.1rem);line-height:.98;letter-spacing:-.045em}
+.ch-w.m{color:var(--gold);text-align:center;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.ch-w.r{text-align:right}
+.ch-cap{display:block;font-family:var(--body);font-weight:400;font-size:.78rem;letter-spacing:0;line-height:1.35;color:rgba(242,245,238,.78);margin-top:14px;max-width:24ch}
+.ch-w.m .ch-cap{margin-left:auto;margin-right:auto}
+.ch-w.r .ch-cap{margin-left:auto}
+.ch-foot{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.glass{background:rgba(20,28,38,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:22px}
+.ch-tile{display:grid;grid-template-columns:auto auto;gap:6px 22px;align-items:end;padding:16px 18px;text-decoration:none;color:var(--ink);max-width:340px}
+.ch-tile .t{grid-column:1/-1;font-family:var(--hd);font-weight:500;font-size:1.05rem;letter-spacing:-.02em}
+.ch-tile .t span{display:block;font-size:.7rem;font-weight:400;opacity:.7;margin-top:2px}
+.ch-tile b{font-family:var(--hd);font-weight:600;font-size:2.3rem;line-height:1;color:var(--gold);letter-spacing:-.04em}
+.ch-tile small{display:block;font-size:.68rem;opacity:.75;margin-top:2px}
+.cta{display:inline-flex;align-items:center;gap:10px;font-family:var(--hd);font-weight:600;font-size:1.5rem;letter-spacing:-.03em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:3px}
+.cta:hover{color:#fff;border-color:#fff}
+@media (max-width:820px){.cine-hero{min-height:auto;padding-top:28px}.ch-words{grid-template-columns:1fr;gap:6px}.ch-w,.ch-w.m,.ch-w.r{text-align:left;font-size:clamp(2.4rem,12vw,3.6rem)}.ch-w.m .ch-cap,.ch-w.r .ch-cap{margin-left:0}.ch-img{width:96vw;opacity:.5}.ch-cap{display:none}.ch-foot{margin-top:46vw}}
+
+/* Marquee */
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;background:#080b0f}
+.marq .tk{display:flex;width:max-content;gap:34px;align-items:center;font-family:var(--hd);font-weight:600;font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:-.03em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(242,245,238,.35);animation:tick 50s linear infinite}
+.marq .tk i{font-style:normal;color:var(--gold);-webkit-text-stroke:0;font-size:1rem}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Logo grup (putih polos, latar transparan) */
+.partners{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px;padding:26px 0;background:none;border:0;box-shadow:none;margin:0;border-radius:0;color:var(--ink)}
+.partners .lab{font-family:var(--hd);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.partners .logos,.foot-logos{display:flex;flex-wrap:wrap;align-items:center;gap:18px 44px;background:none;padding:0}
+.partners img,.foot-logos img{height:46px;width:auto;display:block;filter:brightness(0) invert(1);opacity:.88}
+.partners img.lg-ids,.foot-logos img:first-child{height:34px}
+
+/* Bagian umum */
+.cs{padding:70px 0 10px}
+.cs-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.cs-h .sm{display:block;font-family:var(--hd);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:500}
+.cs-h h2{font-family:var(--hd);font-weight:600;font-size:clamp(2rem,5.2vw,3.8rem);line-height:1;letter-spacing:-.045em;text-transform:none}
+.cs-h h2 em{font-style:normal;color:var(--gold)}
+.swipe{display:flex;align-items:center;gap:12px;font-family:var(--hd);font-size:1.05rem;font-weight:500}
+.swipe button{width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:var(--gold-ink);font-size:1.3rem;cursor:pointer;display:grid;place-items:center}
+.swipe button:hover{background:#fff}
+
+/* CARE sinematik */
+.cine-care{position:relative;margin-top:70px;padding:90px 0 80px;text-align:center;background:linear-gradient(rgba(4,6,10,.78),rgba(4,6,10,.9)),var(--bgimg) center/cover no-repeat;overflow:hidden;border-top:1px solid var(--line)}
+.cine-care .sm{font-family:var(--hd);font-size:.8rem;color:rgba(242,245,238,.85);font-weight:500}
+.cine-care .clogo{display:block;width:min(210px,50vw);margin:22px auto 6px;filter:drop-shadow(0 6px 24px rgba(0,0,0,.5))}
+.cine-care h2{font-family:var(--hd);font-weight:600;text-transform:uppercase;font-size:clamp(2rem,6.4vw,4.6rem);line-height:.98;letter-spacing:-.045em;max-width:15ch;margin:14px auto 0}
+.cine-care h2 b{color:var(--gold);font-weight:600}
+.cine-care p.lead{max-width:56ch;margin:20px auto 0;font-size:.95rem;color:rgba(242,245,238,.85)}
+.cine-care .cta{margin-top:26px;font-size:1.2rem}
+.care4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:48px 0 0;padding:0;list-style:none;text-align:left}
+.care4 a{display:grid;gap:6px;padding:20px 22px;text-decoration:none;color:var(--ink);height:100%;transition:transform .2s,border-color .2s}
+.care4 a:hover{transform:translateY(-4px);border-color:var(--gold)}
+.care4 .l{font-family:var(--hd);font-weight:600;font-size:4.2rem;line-height:.9;color:var(--gold);letter-spacing:-.05em}
+.care4 h3{font-family:var(--hd);font-weight:600;font-size:1.3rem;letter-spacing:-.03em}
+.care4 .al{font-size:.8rem;color:var(--gold)}
+.care4 p{font-size:.86rem;color:rgba(242,245,238,.8)}
+
+/* Aturan: kartu geser */
+.rs-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin:0 auto;list-style:none;scrollbar-width:thin;scrollbar-color:#2a3640 transparent;-webkit-overflow-scrolling:touch}
+.rs-track>li{flex:0 0 min(86vw,420px);scroll-snap-align:start}
+.rs{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:470px;border-radius:28px;overflow:hidden;text-decoration:none;color:var(--ink);padding:20px 22px;border:1px solid rgba(255,255,255,.1);background:radial-gradient(380px 300px at 85% 10%,rgba(212,255,31,.2),transparent 70%),linear-gradient(170deg,#16212d,#0a0f15);transition:transform .25s,border-color .25s}
+.rs.has-img{background:linear-gradient(180deg,rgba(4,6,10,.15) 0%,rgba(4,6,10,.2) 40%,rgba(4,6,10,.95) 100%),var(--img) center/cover no-repeat}
+.rs:hover{transform:translateY(-6px);border-color:var(--gold)}
+.rs-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rs .tag{color:var(--ink);background:rgba(4,6,10,.55);padding:5px 10px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rs-go{font-family:var(--hd);font-weight:600;font-size:.95rem;color:var(--gold);text-transform:uppercase;border-bottom:1.5px solid var(--gold)}
+.rs-no{position:absolute;right:20px;top:64px;font-family:var(--hd);font-weight:600;font-size:7rem;line-height:.85;color:var(--gold);letter-spacing:-.06em}
+.rs.has-img .rs-no{text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.rs-b{position:relative}
+.rs-name{display:block;font-family:var(--hd);font-weight:600;font-size:clamp(1.9rem,3.4vw,2.5rem);line-height:1;letter-spacing:-.045em}
+.rs-al{display:block;margin-top:6px;font-weight:600;color:var(--gold);font-size:.9rem}
+.rs-in{display:block;margin-top:8px;font-size:.88rem;color:rgba(242,245,238,.82);max-width:34ch}
+
+/* Video */
+.cs-video{margin-top:50px;padding:70px 0 20px;background:linear-gradient(180deg,#06080b,#0a1420 40%,#06080b)}
+.cs-video .hv{max-width:980px}
+.cs-video .player{border-radius:22px;border:1px solid rgba(255,255,255,.12)}
+.cs-video .vg{color:var(--gold);font-family:var(--hd);text-transform:none;letter-spacing:-.02em;font-size:1.25rem;font-weight:600}
+.cs-video .vcard{background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--ink)}
+.cs-video .vcard[aria-pressed="true"]{border-color:var(--gold);outline:2px solid var(--gold)}
+
+/* Cari + lanjut */
+.cs-search .search{margin:0}
+.cs-search .search input{background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;font-family:var(--hd);font-size:1.6rem;font-weight:500;letter-spacing:-.03em;padding:14px 0;color:var(--ink)}
+.cs-search .search input:focus{outline:none;border-color:var(--gold)}
+.quick a{background:var(--card);border:1px solid var(--line);border-radius:18px;color:var(--ink)}
+.quick a:hover{outline:0;border-color:var(--gold)}
+.sec-h h2{font-family:var(--hd);font-weight:600;text-transform:none;letter-spacing:-.04em;font-size:2rem}
+
+/* Kartu dan halaman dalam */
+.card{background:var(--card);border-color:var(--line);border-radius:20px}
+.card:hover{border-color:var(--gold)}
+.card p{color:var(--muted)}
+.plate{background:var(--gold);color:var(--gold-ink)}
+.care-hero{background:linear-gradient(rgba(4,6,10,.8),rgba(4,6,10,.92)),url(https://drive.google.com/thumbnail?id=1EqgGCDx0fmt0NiK9DRxMAUoabS-sOQ4f&sz=w1600) center/cover;border:1px solid var(--line);border-bottom:6px solid var(--gold);border-radius:26px}
+.care-hero img{background:none;padding:0;filter:drop-shadow(0 8px 28px rgba(0,0,0,.5))}
+.care-hero h1{font-family:var(--hd);letter-spacing:-.045em;text-transform:none}
+.rule-head h1,.hero h1{font-family:var(--hd);letter-spacing:-.04em}
+.foot{background:transparent;margin-top:70px;border-top:1px solid var(--line)}
+.foot-in{max-width:1240px;margin:0 auto;padding:30px 20px 34px!important;align-items:center}
+.foot-tag{font-family:var(--hd);font-weight:600;text-transform:none;letter-spacing:-.03em;font-size:1.5rem;color:var(--ink)}
+.foot-meta{opacity:.65}
+.notice{margin-top:16px}
+.ch-img{-webkit-mask-image:radial-gradient(ellipse 48% 60% at 50% 42%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 48% 60% at 50% 42%,#000 55%,transparent 100%)}
+.ch-w.m .ch-cap{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.rs-track{padding-left:max(20px,calc((100vw - 1240px)/2 + 20px));scroll-padding-left:max(20px,calc((100vw - 1240px)/2 + 20px))}
+
+/* Hero: foto perlengkapan K3 sebagai panggung */
+.cine-hero{min-height:0;justify-content:flex-start;gap:26px;padding:34px 0 30px;background:radial-gradient(900px 420px at 50% 62%,rgba(212,255,31,.13),transparent 65%),linear-gradient(180deg,#0a1420 0%,#06080b 100%)}
+.ch-words{margin-top:0}
+.ch-img{display:none}
+.ch-stage{position:relative;border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 8px rgba(255,255,255,.03);height:clamp(260px,50vh,540px);background:#dfe2e6}
+.ch-stage img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 82%}
+.ch-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,11,.0) 70%,rgba(6,8,11,.18));pointer-events:none}
+@media (max-width:820px){.ch-foot{margin-top:0}.ch-stage{height:300px;border-radius:22px}.ch-stage img{object-position:55% 80%}}
+.cine-hero>.in{width:100%}
+@media (min-width:821px){.ch-stage{height:auto;aspect-ratio:2.05/1}.ch-stage img{object-position:50% 78%}}
+
+/* ===== Hero: gambar penuh di belakang tiga frasa ===== */
+.cine-hero{display:block;position:relative;min-height:0;padding:0;gap:0;background:#06080b;overflow:hidden}
+.cine-hero .ch-bgimg{display:block;width:100%;height:min(56.25vw,820px);object-fit:cover;object-position:50% 100%}
+.cine-hero .ch-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#06080b 0%,rgba(6,8,11,.9) 16%,rgba(6,8,11,.5) 36%,rgba(6,8,11,0) 58%,rgba(6,8,11,0) 86%,#06080b 100%)}
+.cine-hero .ch-words{position:absolute;left:0;right:0;top:34px;margin:0 auto;z-index:2}
+.cine-hero .ch-w{text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.pill-lime{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--gold);color:var(--gold-ink);padding:12px 22px;border-radius:999px;font-family:var(--hd);font-weight:600;font-size:1rem;letter-spacing:-.02em;text-decoration:none;text-shadow:none;transition:transform .15s}
+.pill-lime:hover{transform:translateY(-2px);background:#fff}
+@media (max-width:820px){
+ .cine-hero .ch-words{position:static;padding:26px 20px 0}
+ .cine-hero .ch-bgimg{height:320px;margin-top:14px;object-position:52% 90%}
+ .cine-hero .ch-shade{top:auto;bottom:0;height:320px;background:linear-gradient(180deg,#06080b 0%,rgba(6,8,11,.35) 40%,rgba(6,8,11,0) 62%,#06080b 100%)}
+ .ch-w.m .ch-cap{display:block;margin-left:0;color:rgba(242,245,238,.85)}
+ .ch-cap{display:block}
+ .ch-w.r .ch-cap,.ch-w .ch-cap{margin-left:0}
+}
+
+/* ===== Cek kesiapan kerja ===== */
+.cek{max-width:760px}
+.cek h2{font-family:var(--hd);letter-spacing:-.03em}
+.cek-base{margin-top:14px;padding:10px 14px;border-left:5px solid var(--gold);background:var(--card);border-radius:0 10px 10px 0;font-size:.92rem}
+.acts-list{display:grid;gap:10px;padding:0;list-style:none}
+.act{width:100%;display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;min-height:64px;transition:border-color .15s,background .15s}
+.act:hover{border-color:var(--gold)}
+.act b{display:block;font-weight:600}
+.act small{display:block;color:var(--muted);margin-top:2px;font-size:.82rem}
+.act .chk{width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--gold-ink);background:transparent}
+.act.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+.act.on .chk{background:var(--gold);border-color:var(--gold)}
+.cek-rule{margin-top:22px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px}
+.cek-h{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.cek-h .plate{width:52px;height:52px;font-size:2rem;padding:0;align-items:center;border-radius:12px}
+.cek-h h2{margin:0;font-size:1.2rem;line-height:1.2}
+.cek-h .alias{margin:0;color:var(--gold)}
+.cek-i{padding:14px 0;border-top:1px solid var(--line)}
+.cek-i:first-of-type{border-top:0}
+.cek-i p{margin-bottom:10px}
+.yn{display:flex;gap:10px}
+.yn button{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-weight:600;cursor:pointer}
+.yn .yes.on{background:var(--ok);border-color:var(--ok);color:#04130b}
+.yn .no.on{background:var(--no);border-color:var(--no);color:#1c0307}
+.yn button:hover:not(.on){border-color:var(--ink)}
+.cek-res{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:22px;padding:22px;border-radius:24px;border:2px solid var(--line)}
+.cek-res.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--card))}
+.cek-res.stop{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--card))}
+.cek-badge svg{width:64px;height:64px}
+.cek-k{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cek-res h1{font-family:var(--hd);font-weight:600;font-size:clamp(2rem,6vw,3rem);letter-spacing:-.045em;line-height:1;margin:6px 0 8px}
+.cek-t{margin:26px 0 10px;font-size:1.4rem}
+.cek-fix{margin-top:12px}
+.cek-fix ul{list-style:none;padding:0;display:grid;gap:8px;margin-top:8px}
+.cek-fix li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
+.cek-fix svg{width:22px;height:22px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:820px){
+ .cine-hero{display:flex;flex-direction:column}
+ .cine-hero .ch-words{order:1}
+ .cine-hero .ch-bgimg{order:2}
+}
+
+/* form dan hasil kuis */
+.qform{margin-top:18px;display:grid;gap:14px;max-width:520px}
+.quiz.wide{max-width:1040px}
+.save-ok{color:var(--ok,#2e9e6b);font-weight:600}
+.tbl-wrap{margin-top:14px;overflow-x:auto;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:720px}
+.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+
+.brand-logo{display:inline-flex;align-items:center;flex:none}
+.brand-logo img{display:block;height:46px;width:auto;filter:drop-shadow(0 0 5px rgba(255,255,255,.28))}
+.top .nav a{white-space:nowrap}
+@media (max-width:760px){.brand-logo img{height:34px}}
+@media (max-width:420px){.top .nav a{padding:6px 6px;font-size:.78rem}.top-row{gap:4px}.brand-logo img{height:30px}}
+.field input[hidden]{display:none}
+
+.opt.sel{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--card))}
+.capaian{display:flex;align-items:center;gap:20px;margin:18px 0 12px;flex-wrap:wrap}
+.cap-pct{font-family:var(--display);font-weight:700;font-size:clamp(4rem,16vw,6.5rem);line-height:1;color:var(--gold)}
+.cap-pct small{font-size:.45em;margin-left:2px}
+.cap-txt b{display:block;font-size:1.15rem}
+.cap-txt span{color:var(--muted)}
+.cap-bar{height:14px;background:var(--line);border-radius:8px;overflow:hidden}
+.cap-bar i{display:block;height:100%;background:var(--gold);border-radius:8px}
+.cap-h{margin:26px 0 10px;font-size:1.15rem}
+.cap-rules{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.cap-rules li{display:grid;grid-template-columns:34px 1fr auto;grid-template-areas:"no nm v" "b b b";gap:4px 10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.cr-no{grid-area:no;font-weight:700;color:var(--gold)}
+.cr-nm{grid-area:nm}
+.cr-v{grid-area:v;font-weight:700}
+.cr-b{grid-area:b;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.cr-b i{display:block;height:100%;background:var(--gold)}
+
+.vplayer{position:relative;aspect-ratio:16/9}.vplayer .vframe,.player .vframe{display:block;width:100%;height:100%;min-height:220px;border:0;background:#000;aspect-ratio:16/9}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Lewati ke isi</a>
+<header class="top" id="top">
+  <div class="top-row">
+    <nav class="nav" aria-label="Menu utama">
+      <a href="#beranda" data-nav="beranda">Aturan</a>
+      <a href="#video" data-nav="video">Video</a>
+      <a href="#pustaka-standar" data-nav="pustaka">Pustaka</a>
+      <a href="#cek-kesiapan" data-nav="cek">Cek kesiapan</a>
+    </nav>
+    <a class="brand" href="#beranda" aria-label="Golden Safety Rules IDSurvey Group, ke beranda">
+      <span class="brand-logo"><img data-logo="care" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Logo HSE Golden Rules CARE IDSurvey" width="112" height="46"></span>
+      <span class="brand-text"><b>Golden Safety Rules</b><i>IDSurvey Group</i></span>
+    </a>
+    <a class="top-r" href="#care">Golden Rules CARE <span aria-hidden="true">&#8599;</span></a>
+  </div>
+</header>
+<div class="tape" aria-hidden="true"></div>
+
+<main id="app" tabindex="-1">
+  <noscript><p class="wrap">Halaman ini memerlukan JavaScript untuk menampilkan aturan keselamatan.</p></noscript>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><p class="foot-tag">Pastikan selamat, dari rumah sampai tujuan</p>
+    <p class="foot-meta" id="foot-meta"></p></div>
+    <div class="foot-logos" aria-label="IDSurvey, BKI, Sucofindo, Surveyor Indonesia"><img data-logo="idsurvey" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="IDSurvey"><img data-logo="bki" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="BKI"><img data-logo="sci" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Sucofindo"><img data-logo="si" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Surveyor Indonesia"></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>window.GSR_CONFIG = { endpoint: "https://script.google.com/macros/s/AKfycbyOvPDmcd2hdBc9LuCk6M9bETACRK9xnmY3H81LSXkk2p-_JM5RS7cjHX0KjVB7HkW40g/exec" };
+/* Isi hub Golden Safety Rules IDSurvey Group.
+   Sumber utama: PDM-IDS-HSE-01 Pedoman Health, Safety, and Environment, Rev 00,
+   berlaku 12-12-2025, bagian Standar Operasi Kritis (Life Saving Rules).
+   - nama, definisi, sumberDef : dari pedoman.
+   - inti, hook, lakukan, jangan, contoh : usulan praktis dari tim penyusun hub, perlu disetujui HSE.
+   - rules[].video : isi dengan alamat berkas video (mp4) bila video final sudah ada.
+   - standar[].tautan : isi dengan tautan dokumen di Drive atau SINERGI. */
+window.GSR_DATA = {
+  meta: { dok: "PDM-IDS-HSE-01", rev: "00", berlaku: "12 Desember 2025", pengelola: "tim HSE", status: "Definisi dari pedoman, poin praktis masih draf" },
+  tagline: "Pastikan selamat, dari rumah sampai tujuan",
+  dasar: "Standar Operasi Kritis (Life Saving Rules) mengatur keselamatan yang paling mendasar. Pelanggarannya hampir pasti berujung pada korban jiwa atau insiden berat, dan sosialisasinya dilakukan terus-menerus sesuai lokasi kerja.",
+  catatan: "Nama dan definisi tiap aturan diambil dari pedoman. Poin lakukan dan jangan, contoh per unit, dan kontak masih usulan draf sampai disetujui HSE.",
+
+  entitas: [
+    { k: "IDS", s: "IDSurvey", n: "IDSurvey (holding)" },
+    { k: "BKI", s: "BKI", n: "Biro Klasifikasi Indonesia" },
+    { k: "SCI", s: "SCI", n: "Sucofindo" },
+    { k: "SI", s: "SI", n: "Surveyor Indonesia" }
+  ],
+
+  tipe: { wajib: "Wajib", larangan: "Larangan", waspada: "Waspada", aman: "Kondisi aman" },
+
+  rules: [
+    {
+      no: 1, nama: "Fit to Work", alias: "Kesiapan kerja", tipe: "wajib", video: null, durasi: "1:00",
+      inti: "Bekerja hanya bila sehat secara fisik dan mental.",
+      definisi: "Kemampuan pekerja untuk melaksanakan pekerjaan secara aman dan efektif dengan mempertimbangkan kondisi kesehatan fisik dan mental.",
+      sumberDef: "ILO, Guidelines on Occupational Safety and Health Management Systems (ILO-OSH 2001)",
+      hook: "Tubuh yang lelah menurunkan kewaspadaan, dan lapangan tidak memberi kesempatan kedua.",
+      lakukan: [
+        "Tidur cukup sebelum hari kerja",
+        "Sampaikan ke atasan bila merasa tidak sehat atau minum obat yang membuat mengantuk",
+        "Ikuti pemeriksaan kesiapan kerja bila diminta"
+      ],
+      jangan: [
+        "Jangan bekerja dalam kondisi sakit atau sangat lelah",
+        "Jangan menyembunyikan kondisi yang berisiko bagi diri dan rekan",
+        "Jangan memaksakan lembur berturut-turut tanpa istirahat"
+      ],
+      contoh: {
+        IDS: "Setelah perjalanan dinas semalaman: sampaikan bila terlalu lelah untuk turun ke lapangan.",
+        BKI: "Sebelum naik ke kapal: pastikan cukup istirahat, terutama setelah perjalanan jauh.",
+        SCI: "Sebelum shift inspeksi di pelabuhan: laporkan bila tidak fit, jangan memaksakan diri.",
+        SI: "Sebelum inspeksi instalasi: sampaikan kondisi yang dapat memengaruhi keselamatan."
+      },
+      refs: ["pdm-ids-hse-01", "ilo-osh-2001"]
+    },
+    {
+      no: 2, nama: "Permit to Work", alias: "Izin kerja", tipe: "wajib", video: null, durasi: "1:00",
+      inti: "Pekerjaan berbahaya baru dimulai setelah izin kerja terbit.",
+      definisi: "Bagian dari pengendalian risiko pada pekerjaan berbahaya, seperti pekerjaan di ruang terbatas, pekerjaan panas (hot work), pekerjaan di ketinggian, dan pekerjaan kelistrikan.",
+      sumberDef: null,
+      hook: "Pekerjaan berbahaya yang dimulai tanpa izin berarti belum ada yang memeriksa risikonya.",
+      lakukan: [
+        "Pastikan izin kerja sudah terbit sebelum memulai pekerjaan berbahaya",
+        "Baca dan pahami syarat serta batas waktu izin",
+        "Hentikan pekerjaan dan minta izin diperbarui bila kondisi atau lingkup kerja berubah"
+      ],
+      jangan: [
+        "Jangan memulai pekerjaan berbahaya tanpa izin",
+        "Jangan memakai izin yang sudah kedaluwarsa atau untuk pekerjaan lain",
+        "Jangan menandatangani izin tanpa memeriksa lokasinya"
+      ],
+      contoh: {
+        IDS: "Survei di dekat area panas atau ketinggian: pastikan izin kerja dari pemilik lokasi juga mencakup tim Anda.",
+        BKI: "Ada pekerjaan panas di dekat area survei kapal: periksa izin kerja galangan sebelum masuk.",
+        SCI: "Pengambilan contoh di area berbahaya: pastikan izin kerja dari pemilik lokasi sudah terbit.",
+        SI: "Inspeksi instalasi dengan pekerjaan panas atau kelistrikan: periksa izin kerja sebelum mulai."
+      },
+      refs: ["pdm-ids-hse-01", "permen-5-2018", "permen-9-2016", "permen-11-2023"]
+    },
+    {
+      no: 3, nama: "No Smoking, Alcohol and Drugs", alias: "Bebas rokok, alkohol, dan narkoba", tipe: "larangan", video: null, durasi: "1:00",
+      inti: "Tidak ada rokok, alkohol, atau narkoba di lingkungan kerja.",
+      definisi: "Kebijakan keselamatan dan kesehatan kerja yang melarang aktivitas merokok, konsumsi alkohol, serta penggunaan atau pengaruh narkotika dan obat-obatan terlarang di lingkungan kerja, karena dapat menurunkan kewaspadaan dan kemampuan kerja serta meningkatkan risiko kecelakaan dan penyakit akibat kerja.",
+      sumberDef: null,
+      hook: "Kewaspadaan yang turun sedikit saja sudah cukup untuk membuat kecelakaan.",
+      lakukan: [
+        "Patuhi larangan merokok di lingkungan kerja",
+        "Beri tahu atasan bila minum obat yang memengaruhi kewaspadaan",
+        "Ingatkan rekan yang melanggar dengan sopan"
+      ],
+      jangan: [
+        "Jangan mengonsumsi alkohol sebelum atau selama bekerja",
+        "Jangan menggunakan narkotika atau obat terlarang",
+        "Jangan membawa zat tersebut ke lingkungan kerja"
+      ],
+      contoh: {
+        IDS: "Di kantor, kendaraan dinas, dan lokasi proyek: aturan yang sama berlaku tanpa kecuali.",
+        BKI: "Di galangan dan atas kapal: larangan merokok berlaku, terutama dekat bahan mudah terbakar.",
+        SCI: "Di gudang, tangki timbun, dan laboratorium: larangan merokok berlaku penuh.",
+        SI: "Di instalasi industri: ikuti larangan merokok dan jangan membawa zat terlarang ke lokasi."
+      },
+      refs: ["pdm-ids-hse-01"]
+    },
+    {
+      no: 4, nama: "Safety Driving", alias: "Berkendara aman", tipe: "wajib", video: null, durasi: "1:00",
+      inti: "Berkendara mengutamakan keselamatan diri, penumpang, dan pengguna jalan lain.",
+      definisi: "Perilaku dan cara berkendara yang mengutamakan keselamatan diri sendiri, penumpang, dan pengguna jalan lainnya dengan mematuhi peraturan lalu lintas, menjaga kondisi kendaraan, serta memastikan pengemudi berada dalam kondisi fit to drive.",
+      sumberDef: "ILO, Road Safety in the Workplace",
+      hook: "Dua detik melihat ponsel sama dengan puluhan meter melaju tanpa melihat jalan.",
+      lakukan: [
+        "Pasang sabuk keselamatan sebelum kendaraan bergerak",
+        "Periksa rem, lampu, dan ban sebelum berangkat",
+        "Berhenti di tempat aman bila harus menelepon atau membalas pesan"
+      ],
+      jangan: [
+        "Jangan memakai ponsel saat kendaraan berjalan",
+        "Jangan berkendara saat mengantuk atau lelah",
+        "Jangan melebihi batas kecepatan atau membawa penumpang tanpa sabuk"
+      ],
+      contoh: {
+        IDS: "Perjalanan dinas ke lokasi survei: atur jadwal agar tidak berkendara larut malam.",
+        BKI: "Menuju galangan atau pelabuhan: pastikan kendaraan sudah diperiksa dan pengemudi cukup istirahat.",
+        SCI: "Menuju pelabuhan atau gudang untuk inspeksi: berhenti dulu sebelum membalas pesan pelanggan.",
+        SI: "Menuju lokasi survei atau kalibrasi yang jauh: bagi waktu mengemudi dengan rekan satu tim."
+      },
+      refs: ["pdm-ids-hse-01", "ilo-road"]
+    },
+    {
+      no: 5, nama: "Tool and Equipment", alias: "Alat dan peralatan kerja", tipe: "wajib", video: null, durasi: "1:00",
+      inti: "Alat dan mesin dipilih, dipakai, dan dirawat sesuai standar K3.",
+      definisi: "Seluruh alat, mesin, dan perlengkapan kerja yang digunakan dalam proses kerja dan berpotensi menimbulkan bahaya apabila tidak dipilih, digunakan, dirawat, dan dikendalikan sesuai dengan standar keselamatan dan kesehatan kerja (K3).",
+      sumberDef: null,
+      hook: "Alat yang sedikit rusak terasa sepele, sampai alat itu dipakai.",
+      lakukan: [
+        "Pilih alat yang sesuai dengan jenis pekerjaan",
+        "Periksa alat sebelum dipakai dan laporkan bila rusak",
+        "Rawat dan simpan alat sesuai ketentuan"
+      ],
+      jangan: [
+        "Jangan memakai alat yang rusak atau belum dinyatakan layak",
+        "Jangan melepas pengaman atau mengubah alat",
+        "Jangan mengoperasikan alat tanpa kompetensi dan izin"
+      ],
+      contoh: {
+        IDS: "Alat ukur dan perangkat survei: periksa kondisi dan kalibrasinya sebelum dibawa ke lapangan.",
+        BKI: "Alat survei dan pengukur ketebalan: periksa sebelum naik ke kapal.",
+        SCI: "Alat pengambil contoh dan peralatan laboratorium: pastikan layak sebelum dipakai.",
+        SI: "Alat uji dan kalibrasi: periksa kondisi dan masa berlaku kalibrasinya."
+      },
+      refs: ["pdm-ids-hse-01"]
+    },
+    {
+      no: 6, nama: "Safe Zone Position", alias: "Posisi aman", tipe: "waspada", video: null, durasi: "1:00",
+      inti: "Selalu berada di luar jangkauan sumber bahaya.",
+      definisi: "Posisi atau area aman yang telah ditetapkan di tempat kerja untuk memastikan pekerja berada di luar jangkauan potensi bahaya, seperti pergerakan alat berat, benda jatuh, energi berbahaya, atau kondisi darurat, sehingga dapat meminimalkan risiko cedera dan kecelakaan kerja.",
+      sumberDef: null,
+      hook: "Benda jatuh dan alat yang bergerak tidak memberi peringatan.",
+      lakukan: [
+        "Kenali area aman dan batas zona bahaya sebelum mulai bekerja",
+        "Berdiri di luar jangkauan alat berat, beban gantung, dan benda jatuh",
+        "Beri tanda atau pembatas pada zona bahaya"
+      ],
+      jangan: [
+        "Jangan berdiri di bawah beban yang sedang diangkat",
+        "Jangan berada di jalur gerak alat berat atau kendaraan",
+        "Jangan masuk zona bahaya sebelum energi berbahayanya dikendalikan"
+      ],
+      contoh: {
+        IDS: "Di lokasi proyek: tentukan titik berdiri tim yang jauh dari alat berat dan beban.",
+        BKI: "Di galangan: jangan berdiri di bawah crane atau area kerja las di atas.",
+        SCI: "Di pelabuhan dan tumpukan komoditas: jauhi jalur alat berat dan area bongkar muat.",
+        SI: "Di instalasi industri: berdiri di luar jalur alat bergerak dan zona energi berbahaya."
+      },
+      refs: ["pdm-ids-hse-01"]
+    },
+    {
+      no: 7, nama: "Personal Protective Equipment (PPE)", alias: "Alat pelindung diri (APD)", tipe: "wajib", video: null, durasi: "1:00",
+      inti: "Pakai alat pelindung diri yang sesuai dan layak pakai.",
+      definisi: "Alat yang mempunyai kemampuan melindungi seseorang yang fungsinya mengisolasi sebagian atau seluruh tubuh dari potensi bahaya di tempat kerja.",
+      sumberDef: "Peraturan Menteri Ketenagakerjaan RI No. 8 Tahun 2010 tentang Alat Pelindung Diri",
+      hook: "APD hanya melindungi bila dipakai, pas di badan, dan tidak rusak.",
+      lakukan: [
+        "Periksa kondisi APD setiap kali sebelum dipakai",
+        "Pakai APD sesuai rambu dan penilaian risiko di area itu",
+        "Ganti APD yang retak, sobek, atau sudah kedaluwarsa"
+      ],
+      jangan: [
+        "Jangan masuk area kerja tanpa APD lengkap",
+        "Jangan memakai APD milik orang lain yang tidak pas ukurannya",
+        "Jangan mengubah atau memodifikasi APD"
+      ],
+      contoh: {
+        IDS: "Survei di lokasi proyek: helm, sepatu pengaman, dan rompi dipakai sejak gerbang.",
+        BKI: "Naik ke kapal di galangan: tambahkan pelindung pendengaran di ruang mesin.",
+        SCI: "Pengambilan contoh di tambang atau pelabuhan: sesuaikan APD dengan jenis komoditas.",
+        SI: "Inspeksi di instalasi industri: pakai APD sesuai ketentuan area, bukan sesuai kebiasaan."
+      },
+      refs: ["pdm-ids-hse-01", "permen-8-2010"]
+    },
+    {
+      no: 8, nama: "Confined Space", alias: "Ruang terbatas", tipe: "larangan", video: null, durasi: "1:00",
+      inti: "Ruang dengan bukaan terbatas hanya dimasuki dengan izin dan pengendalian ketat.",
+      definisi: "Ruang atau tempat kerja yang mempunyai bukaan terbatas, ventilasi yang tidak memadai, serta potensi bahaya yang dapat membahayakan keselamatan dan kesehatan pekerja.",
+      sumberDef: "Permenaker RI No. 11 Tahun 2023 tentang Keselamatan dan Kesehatan Kerja pada Pekerjaan di Ruang Terbatas",
+      hook: "Udara di dalam tangki bisa tampak biasa saja, padahal tidak bisa dihirup.",
+      lakukan: [
+        "Pastikan izin masuk ruang terbatas sudah disetujui",
+        "Uji kadar oksigen dan gas berbahaya sebelum dan selama bekerja",
+        "Tempatkan pengawas siaga di luar dan siapkan rencana penyelamatan"
+      ],
+      jangan: [
+        "Jangan masuk sendirian",
+        "Jangan menganggap ruangan aman hanya karena tidak berbau",
+        "Jangan menolong rekan yang pingsan dengan ikut masuk tanpa alat napas"
+      ],
+      contoh: {
+        IDS: "Sumur, saluran, dan tangki di lokasi survei: periksa izin dan uji gas dulu.",
+        BKI: "Tangki ballast dan ruang muat kapal saat survei: pengawas tetap siaga di luar.",
+        SCI: "Silo, tangki timbun, dan palka saat inspeksi komoditas: uji atmosfer sebelum masuk.",
+        SI: "Tangki dan bejana saat inspeksi teknik: pastikan rencana penyelamatan tersedia."
+      },
+      refs: ["pdm-ids-hse-01", "permen-11-2023"]
+    },
+    {
+      no: 9, nama: "Working at Height", alias: "Kerja di ketinggian", tipe: "wajib", video: null, durasi: "1:00",
+      inti: "Bekerja di ketinggian dengan risiko jatuh yang dikendalikan.",
+      definisi: "Pekerjaan yang dilakukan pada tempat kerja yang memiliki perbedaan tinggi dan berpotensi menimbulkan risiko jatuh yang membahayakan keselamatan dan kesehatan pekerja.",
+      sumberDef: "Peraturan Menteri Ketenagakerjaan RI No. 9 Tahun 2016 tentang Keselamatan dan Kesehatan Kerja dalam Pekerjaan pada Ketinggian",
+      hook: "Jatuh dari ketinggian terjadi dalam satu langkah, dan tidak ada langkah kedua.",
+      lakukan: [
+        "Periksa harness, lanyard, dan titik jangkar sebelum naik",
+        "Pastikan izin kerja di ketinggian sudah terbit",
+        "Kaitkan pengaman jatuh sebelum mulai bekerja dan selama berpindah"
+      ],
+      jangan: [
+        "Jangan naik tanpa pengaman jatuh",
+        "Jangan memakai tangga atau perancah yang belum diperiksa",
+        "Jangan bekerja saat hujan deras, angin kencang, atau petir"
+      ],
+      contoh: {
+        IDS: "Pengukuran di struktur tinggi: tentukan titik jangkar sebelum tim naik.",
+        BKI: "Pemeriksaan di dek, palka, atau menara kapal: pastikan akses dan pengaman jatuh siap.",
+        SCI: "Pengambilan contoh dari atas tumpukan, silo, atau tangki: jangan naik tanpa pengaman jatuh.",
+        SI: "Inspeksi tangki, menara, dan struktur baja: periksa perancah dan jalur akses lebih dulu."
+      },
+      refs: ["pdm-ids-hse-01", "permen-9-2016"]
+    }
+  ],
+
+  /* jenis: Pedoman | Standar | Regulasi
+     entitas: Semua, atau salah satu dari IDS, BKI, SCI, SI
+     status: "resmi" bila tercantum di pedoman, "contoh" untuk isian sementara */
+  standar: [
+    { id: "pdm-ids-hse-01", no: "PDM-IDS-HSE-01", judul: "Pedoman Health, Safety, and Environment", jenis: "Pedoman", entitas: "Semua", topik: "Standar Operasi Kritis", rev: "00", berlaku: "12-12-2025", status: "resmi", sumber: "Dokumen IDSurvey", catatan: "Bagian Standar Operasi Kritis (Life Saving Rules). Sosialisasi dilakukan terus-menerus sesuai lokasi kerja.", tautan: null },
+    { id: "ilo-osh-2001", no: "ILO-OSH 2001", judul: "Guidelines on Occupational Safety and Health Management Systems", jenis: "Standar", entitas: "Semua", topik: "Fit to Work", rev: "2001", berlaku: null, status: "resmi", sumber: "ILO", tautan: null },
+    { id: "ilo-road", no: "ILO", judul: "Road Safety in the Workplace", jenis: "Standar", entitas: "Semua", topik: "Safety Driving", rev: "-", berlaku: null, status: "resmi", sumber: "ILO", tautan: null },
+    { id: "permen-5-2018", no: "Permenaker No. 5 Tahun 2018", judul: "Keselamatan dan Kesehatan Kerja Lingkungan Kerja", jenis: "Regulasi", entitas: "Semua", topik: "Permit to Work", rev: "2018", berlaku: null, status: "resmi", sumber: "Regulasi nasional", tautan: null },
+    { id: "permen-9-2016", no: "Permenaker No. 9 Tahun 2016", judul: "Keselamatan dan Kesehatan Kerja dalam Pekerjaan pada Ketinggian", jenis: "Regulasi", entitas: "Semua", topik: "Working at Height", rev: "2016", berlaku: null, status: "resmi", sumber: "Regulasi nasional", tautan: null },
+    { id: "permen-11-2023", no: "Permenaker No. 11 Tahun 2023", judul: "Keselamatan dan Kesehatan Kerja pada Pekerjaan di Ruang Terbatas", jenis: "Regulasi", entitas: "Semua", topik: "Confined Space", rev: "2023", berlaku: null, status: "resmi", sumber: "Regulasi nasional", tautan: null },
+    { id: "permen-8-2010", no: "Permenaker No. 8 Tahun 2010", judul: "Alat Pelindung Diri", jenis: "Regulasi", entitas: "Semua", topik: "PPE", rev: "2010", berlaku: null, status: "resmi", sumber: "Regulasi nasional", tautan: null },
+    { id: "iso45001", no: "ISO 45001:2018", judul: "Sistem manajemen keselamatan dan kesehatan kerja", jenis: "Standar", entitas: "Semua", topik: "Sistem manajemen", rev: "2018", berlaku: null, status: "resmi", sumber: "Standar internasional", tautan: null },
+    { id: "iso14001", no: "ISO 14001:2015", judul: "Sistem manajemen lingkungan", jenis: "Standar", entitas: "Semua", topik: "Lingkungan", rev: "2015", berlaku: null, status: "resmi", sumber: "Standar internasional", tautan: null }
+  ],
+
+  kuis: [
+    {"rule": 1, "q": "Anda baru tiba dari perjalanan dinas semalaman dan merasa sangat lelah. Apa yang tepat dilakukan?", "o": ["Tetap turun ke lapangan agar jadwal tidak mundur", "Menyampaikan kondisi ke atasan dan tidak memaksakan diri", "Menyembunyikan kelelahan agar tidak dianggap lemah"], "a": 1, "why": "Fit to Work berarti mampu bekerja secara aman. Kondisi yang berisiko perlu disampaikan, bukan disembunyikan atau dipaksakan."},
+    {"rule": 2, "q": "Pekerjaan mana yang memerlukan permit to work menurut pedoman?", "o": ["Ruang terbatas, pekerjaan panas, ketinggian, dan kelistrikan", "Hanya pekerjaan di luar gedung", "Semua pekerjaan administrasi di kantor"], "a": 0, "why": "Permit to Work dipakai untuk mengendalikan risiko pada pekerjaan berbahaya, antara lain keempat jenis pekerjaan itu."},
+    {"rule": 3, "q": "Manakah yang sesuai dengan aturan No Smoking, Alcohol and Drugs?", "o": ["Membawa alkohol ke lokasi asal tidak diminum", "Tidak mengonsumsi alkohol sebelum maupun selama bekerja", "Merokok hanya saat jam istirahat di lokasi kerja"], "a": 1, "why": "Alkohol dan narkotika dilarang sebelum dan selama bekerja karena menurunkan kewaspadaan, dan zat itu tidak boleh dibawa ke lingkungan kerja."},
+    {"rule": 4, "q": "Kapan Anda boleh membalas pesan ponsel saat dalam perjalanan?", "o": ["Saat lalu lintas sedang lengang", "Setelah kendaraan berhenti di tempat yang aman", "Saat berhenti sebentar di lampu merah"], "a": 1, "why": "Jalan lengang dan lampu merah tetap berisiko. Berhenti di tempat aman adalah satu-satunya pilihan."},
+    {"rule": 5, "q": "Bagaimana memilih alat untuk suatu pekerjaan?", "o": ["Pakai alat apa saja yang paling dekat", "Pakai alat yang biasa dipakai rekan", "Pilih alat yang sesuai dengan jenis pekerjaan"], "a": 2, "why": "Alat yang tidak sesuai dengan pekerjaannya berpotensi menimbulkan bahaya. Pilihan alat harus tepat."},
+    {"rule": 6, "q": "Sebuah crane sedang mengangkat beban. Di mana posisi aman Anda?", "o": ["Di bawah beban agar mudah memberi aba-aba", "Di luar jangkauan beban dan jalur gerak alat", "Di samping alat berat selama tidak tersentuh"], "a": 1, "why": "Safe Zone Position berarti berada di luar jangkauan benda jatuh dan pergerakan alat berat."},
+    {"rule": 7, "q": "Kapan APD diperiksa kondisinya?", "o": ["Setiap kali sebelum dipakai", "Hanya saat ada inspeksi", "Setahun sekali"], "a": 0, "why": "APD diperiksa setiap kali sebelum dipakai agar tetap melindungi saat dibutuhkan."},
+    {"rule": 8, "q": "Apa yang harus ada sebelum memasuki ruang terbatas?", "o": ["Izin kerja, uji atmosfer, dan pengawas siaga di luar", "Masker kain dan senter", "Persetujuan rekan yang pernah masuk"], "a": 0, "why": "Atmosfer ruang terbatas tidak bisa dinilai dari bau atau penampilan. Ketiganya wajib ada sekaligus."},
+    {"rule": 9, "q": "Apa yang dilakukan lebih dulu sebelum memakai harness untuk bekerja di ketinggian?", "o": ["Mengaitkan lanyard ke titik mana saja yang terjangkau", "Memeriksa tali, gesper, jahitan, dan titik jangkar dari kerusakan", "Naik lebih dulu untuk melihat lokasi kerja"], "a": 1, "why": "Pengaman jatuh hanya bekerja bila komponennya utuh dan titik jangkarnya kuat."},
+    {"rule": 1, "q": "Anda minum obat yang membuat mengantuk sebelum bekerja. Apa yang harus dilakukan?", "o": ["Memberi tahu atasan sebelum mulai bekerja", "Tidak perlu memberi tahu selama tidak ada keluhan", "Minum kopi supaya kantuk hilang"], "a": 0, "why": "Obat yang memengaruhi kewaspadaan harus disampaikan ke atasan agar pekerjaan dan risikonya bisa disesuaikan."},
+    {"rule": 2, "q": "Kondisi dan lingkup pekerjaan berubah saat izin kerja sedang berlaku. Apa yang harus dilakukan?", "o": ["Meneruskan pekerjaan karena izin sudah terbit", "Menghentikan pekerjaan dan meminta izin diperbarui", "Mengubah isi izin sendiri di lokasi"], "a": 1, "why": "Izin hanya berlaku untuk kondisi dan lingkup yang tertulis. Bila berubah, pekerjaan berhenti dulu sampai izin diperbarui."},
+    {"rule": 3, "q": "Anda melihat rekan merokok di area yang dilarang. Apa yang tepat?", "o": ["Mengingatkannya dengan sopan", "Membiarkan agar tidak ada perselisihan", "Ikut merokok agar tidak canggung"], "a": 0, "why": "Mengingatkan rekan dengan sopan adalah bagian dari aturan, dan membantu mencegah risiko bagi semua orang."},
+    {"rule": 4, "q": "Apa yang diperiksa sebelum berangkat mengemudi?", "o": ["Rem, lampu, dan ban", "Hanya jumlah bahan bakar", "Warna dan kebersihan cat kendaraan"], "a": 0, "why": "Rem, lampu, dan ban menentukan keselamatan di jalan. Pengemudi juga harus dalam kondisi fit to drive."},
+    {"rule": 5, "q": "Alat yang akan Anda pakai ternyata rusak. Apa yang harus dilakukan?", "o": ["Tetap memakainya dengan hati-hati", "Melepas pengamannya agar tetap bisa dipakai", "Tidak memakainya dan melaporkannya"], "a": 2, "why": "Alat yang rusak atau belum dinyatakan layak tidak boleh dipakai. Laporkan agar diperbaiki, dan jangan melepas pengaman."},
+    {"rule": 7, "q": "Helm Anda retak. Apa yang tepat?", "o": ["Menempelnya dengan lakban lalu tetap memakainya", "Meminjam helm rekan yang ukurannya tidak pas", "Menggantinya dengan yang layak sebelum bekerja"], "a": 2, "why": "APD yang retak, sobek, atau kedaluwarsa harus diganti. Jangan memakai APD yang tidak pas atau memodifikasinya."}
+  ]
+};
+
+/* ---- Golden Rules CARE, daftar video, dan pemetaan video ke aturan ----
+   File video ada di folder video/ (nama berkas = id.mp4, gambar sampul = id.jpg). dur dalam detik. */
+window.GSR_DATA.care = {
+  dasar: "Seluruh insan IDSurvey Group wajib berperan aktif menerapkan perilaku HSE Golden Rules CARE sebagai pedoman membangun budaya keselamatan.",
+  sumber: "Video CARE, yang merujuk pada keputusan direksi tentang panduan perilaku HSE",
+  video: "care",
+  perilaku: [
+    { h: "C", nama: "Commitment", alias: "Komitmen", ringkas: "Bersungguh-sungguh menerapkan praktik terbaik keselamatan.", definisi: "Bersungguh-sungguh dalam menerapkan praktik terbaik keselamatan jiwa, kesehatan, dan perlindungan lingkungan sesuai peraturan HSE." },
+    { h: "A", nama: "Aware", alias: "Sadar bahaya", ringkas: "Sadar akan potensi bahaya dan risiko di sekitar.", definisi: "Kesadaran individu mengenai adanya potensi bahaya dan risiko di lingkungan kerja." },
+    { h: "R", nama: "Respect", alias: "Menghargai", ringkas: "Menghargai keselamatan sebagai prioritas utama.", definisi: "Menghargai bahwa keselamatan, kesehatan kerja, dan perlindungan lingkungan adalah prioritas utama." },
+    { h: "E", nama: "Intervene", alias: "Mengingatkan dan bertindak", ringkas: "Bertindak memperbaiki kondisi dan perilaku yang menyimpang.", definisi: "Tindakan yang diambil untuk memperbaiki situasi, kondisi, dan perilaku yang menyimpang dari aturan HSE." }
+  ]
+};
+
+window.GSR_DATA.videos = [
+  { id: "care", judul: "Golden Rules CARE", grup: "Golden Rules CARE", dur: 152, ket: "Penjelasan empat perilaku: Commitment, Aware, Respect, Intervene." },
+  { id: "fit-to-work", judul: "Fit to Work: siap bekerja", grup: "Standar Operasi Kritis", dur: 47, ket: "Sehat fisik dan mental sebelum bekerja, dan melapor bila tidak siap." },
+  { id: "izin-kerja", judul: "Permit to Work: izin kerja", grup: "Standar Operasi Kritis", dur: 54, ket: "Izin kerja untuk pekerjaan berbahaya: ruang terbatas, panas, ketinggian, kelistrikan." },
+  { id: "bebas-rokok-alkohol-narkoba", judul: "No Smoking, Alcohol and Drugs", grup: "Standar Operasi Kritis", dur: 52, ket: "Lingkungan kerja bebas rokok, alkohol, dan narkoba demi kewaspadaan." },
+  { id: "alat-dan-peralatan-kerja", judul: "Tool and Equipment: alat kerja aman", grup: "Standar Operasi Kritis", dur: 50, ket: "Memilih, memeriksa, merawat, dan mengoperasikan alat sesuai standar K3." },
+  { id: "posisi-aman", judul: "Safe Zone Position: posisi aman", grup: "Standar Operasi Kritis", dur: 47, ket: "Selalu berada di luar jangkauan alat berat, beban gantung, dan benda jatuh." },
+  { id: "alat-pelindung-diri", judul: "Personal Protective Equipment: APD", grup: "Standar Operasi Kritis", dur: 49, ket: "APD yang lengkap, pas, dan layak pakai di area kerja." },
+  { id: "bs17", judul: "Safety Driving: mobil konvensional", grup: "Basic Safety", dur: 188, ket: "Kondisi fisik, microsleep, blind spot, dan rambu lalu lintas." },
+  { id: "bs19", judul: "Safety Driving: motor", grup: "Basic Safety", dur: 82, ket: "SIM, pemeriksaan motor, helm, dan jarak aman." },
+  { id: "bs07", judul: "Risiko gangguan otot dan tulang saat mengemudi", grup: "Basic Safety", dur: 90, ket: "Posisi duduk dan jeda istirahat saat berkendara." },
+  { id: "bs10", judul: "Confined Space", grup: "Basic Safety", dur: 66, ket: "Uji gas, pengawas di luar, dan rencana penyelamatan." },
+  { id: "bs11", judul: "Bekerja di ketinggian", grup: "Basic Safety", dur: 90, ket: "Harness, titik jangkar, tangga, dan perancah." },
+  { id: "bs01", judul: "Penyakit jantung koroner", grup: "Basic Safety", dur: 66, ket: "Gejala dan pencegahan." },
+  { id: "bs02", judul: "Slip, trip, fall", grup: "Basic Safety", dur: 55, ket: "Terpeleset, tersandung, dan terjatuh di kantor." },
+  { id: "bs03", judul: "Keadaan darurat: kebakaran", grup: "Basic Safety", dur: 65, ket: "Memakai APAR dan evakuasi." },
+  { id: "bs04", judul: "Pembersih bahan kimia", grup: "Basic Safety", dur: 74, ket: "Bahaya produk pembersih dan cara aman memakainya." },
+  { id: "bs05", judul: "Unsafe acts dan unsafe conditions", grup: "Basic Safety", dur: 66, ket: "Mengenali tindakan dan kondisi tidak aman." },
+  { id: "bs06", judul: "Computer related injuries", grup: "Basic Safety", dur: 64, ket: "Ergonomi kerja di depan komputer." },
+  { id: "bs08", judul: "Kebisingan", grup: "Basic Safety", dur: 66, ket: "Nilai ambang batas dan pelindung telinga." },
+  { id: "bs09", judul: "Pencahayaan", grup: "Basic Safety", dur: 74, ket: "Standar pencahayaan ruang kerja." },
+  { id: "bs12", judul: "Bahaya listrik", grup: "Basic Safety", dur: 66, ket: "Beban stop kontak dan pemeriksaan kabel." },
+  { id: "bs13", judul: "Budaya 5R", grup: "Basic Safety", dur: 64, ket: "Ringkas, rapi, resik, rawat, rajin." },
+  { id: "bs14", judul: "Exercise safety", grup: "Basic Safety", dur: 46, ket: "Berolahraga dengan aman." },
+  { id: "bs15", judul: "Keadaan darurat: gempa bumi", grup: "Basic Safety", dur: 47, ket: "Drop, cover, hold on, dan evakuasi." },
+  { id: "bs16", judul: "Near-miss", grup: "Basic Safety", dur: 130, ket: "Mengapa nyaris celaka harus dilaporkan." },
+  { id: "bs20", judul: "Energy saving", grup: "Basic Safety", dur: 74, ket: "Hemat energi di area perkantoran." },
+  { id: "ind-driver-motor", judul: "Safety Induction untuk driver motor", grup: "Safety Induction", dur: 134, ket: "Faktor pengemudi, kendaraan, lingkungan, dan kelengkapan motor." },
+  { id: "ind-pegawai", judul: "Safety Induction untuk pegawai IDSurvey", grup: "Safety Induction", dur: 235, ket: "Induksi K3 bagi pegawai: kebijakan HSE, potensi bahaya, dan prosedur darurat di gedung." },
+  { id: "ind-non-pegawai", judul: "Safety Induction: entitas, vendor, dan mitra kerja", grup: "Safety Induction", dur: 144, ket: "Kebijakan HSE, potensi bahaya, dan prosedur darurat di gedung." }
+];
+
+/* video khusus per aturan (videos) dan video yang topiknya berdekatan (terkait) */
+(function (D) {
+  var map = {
+    1: { videos: ["fit-to-work"], terkait: ["bs17"] },
+    2: { videos: ["izin-kerja"] },
+    3: { videos: ["bebas-rokok-alkohol-narkoba"], terkait: ["ind-driver-motor"] },
+    4: { videos: ["bs17", "bs19", "ind-driver-motor"], terkait: ["bs07"] },
+    5: { videos: ["alat-dan-peralatan-kerja"], terkait: ["bs12"] },
+    6: { videos: ["posisi-aman"] },
+    7: { videos: ["alat-pelindung-diri"], terkait: ["bs08", "bs04"] },
+    8: { videos: ["bs10"] },
+    9: { videos: ["bs11"] }
+  };
+  D.rules.forEach(function (r) {
+    var m = map[r.no] || {};
+    r.videos = m.videos || [];
+    r.terkait = m.terkait || [];
+  });
+})(window.GSR_DATA);
+
+
+/* cek kesiapan kerja: pertanyaan Ya/Belum, draf usulan berdasarkan poin "lakukan" tiap aturan; perlu disetujui HSE */
+window.GSR_DATA.kesiapan = {
+  catatan: "Cek mandiri sebelum mulai bekerja. Tidak menggantikan izin kerja, JSA, atau arahan HSE. Jawaban tidak disimpan dan tidak meminta nama.",
+  dasar: [1, 3],
+  kerja: [
+    { id: "lapangan", label: "Bekerja di lapangan atau area operasional", ket: "Area proyek, pabrik, laboratorium, atau lokasi klien", rules: [6, 7] },
+    { id: "alat", label: "Memakai alat, mesin, atau peralatan kerja", ket: "Alat tangan, alat ukur, mesin, atau alat angkat", rules: [5] },
+    { id: "mengemudi", label: "Mengemudi kendaraan dinas", ket: "Mobil atau motor, termasuk perjalanan ke lokasi", rules: [4] },
+    { id: "berbahaya", label: "Pekerjaan berbahaya lainnya", ket: "Pekerjaan panas (hot work), kelistrikan, dan sejenisnya", rules: [2, 6, 7] },
+    { id: "terbatas", label: "Masuk ruang terbatas", ket: "Tangki, bejana, parit, atau ruang dengan ventilasi terbatas", rules: [8, 2, 6, 7] },
+    { id: "tinggi", label: "Bekerja di ketinggian", ket: "Tangga, perancah, atau permukaan dengan risiko jatuh", rules: [9, 2, 6, 7] }
+  ],
+  cek: {
+    1: ["Apakah Anda cukup tidur dan merasa sehat serta waspada untuk bekerja hari ini?", "Apakah Anda bebas dari obat yang membuat mengantuk, atau sudah melapor ke atasan?", "Apakah Anda siap mengikuti pemeriksaan kesiapan kerja bila diminta?"],
+    2: ["Apakah izin kerja untuk pekerjaan hari ini sudah terbit dan masih berlaku?", "Apakah Anda sudah membaca dan memahami syarat serta batas waktu izin?", "Apakah Anda sudah memeriksa lokasi kerja sebelum menandatangani izin?"],
+    3: ["Apakah Anda bebas dari alkohol dan narkotika sebelum dan selama bekerja?", "Apakah Anda tidak membawa alkohol atau zat terlarang ke lingkungan kerja, dan hanya merokok di area yang diizinkan?"],
+    4: ["Apakah rem, lampu, dan ban kendaraan sudah Anda periksa?", "Apakah Anda tidak mengantuk atau lelah, dan siap berkendara?", "Apakah Anda akan memakai sabuk keselamatan dan tidak memakai ponsel saat kendaraan berjalan?"],
+    5: ["Apakah alat yang Anda pilih sesuai dengan jenis pekerjaan?", "Apakah alat sudah Anda periksa dan tidak rusak?", "Apakah Anda punya kompetensi dan izin untuk mengoperasikan alat ini?"],
+    6: ["Apakah Anda sudah mengenali batas area aman dan zona bahaya di lokasi kerja?", "Apakah posisi kerja Anda berada di luar jangkauan alat berat, beban gantung, dan benda jatuh?"],
+    7: ["Apakah APD Anda sudah diperiksa dan dalam kondisi baik, tidak retak, sobek, atau kedaluwarsa?", "Apakah APD yang Anda pakai lengkap sesuai rambu dan penilaian risiko di area kerja?"],
+    8: ["Apakah izin masuk ruang terbatas sudah disetujui?", "Apakah kadar oksigen dan gas berbahaya sudah diuji?", "Apakah pengawas siaga di luar dan rencana penyelamatan sudah siap?"],
+    9: ["Apakah harness, lanyard, dan titik jangkar sudah Anda periksa?", "Apakah izin kerja di ketinggian sudah terbit?", "Apakah cuaca aman (tidak hujan deras, angin kencang, atau petir), dan tangga atau perancah sudah diperiksa?"]
+  }
+};
+
+/* ---- tambahan untuk versi Apps Script: ID video di Google Drive ---- */
+window.GSR_DRIVE = {"care": "1aSyzLe-8SA7QraF8gyS7xO4j77OLABHx", "fit-to-work": "1gtT-heEsElwlnYSJYfD998-hN7QMqsYM", "izin-kerja": "1WxHRJlqBdhC_jgut2CRrc7QBSoi4sIO1", "bebas-rokok-alkohol-narkoba": "1ZFS9NW2vnO6wKpx3T3k4T2OVEe9ohbng", "alat-dan-peralatan-kerja": "12mRfGNjx7JP50TFbp3CV0vit7-Uoa6YB", "posisi-aman": "1KYbjke2CiIobLDM1V1mx0TzIhDlqlqJi", "alat-pelindung-diri": "1af5O5SE9iuZMbL0EPsFAZANN-qvo9OCr", "ind-pegawai": "1t-0ZAcyYgAcWgJRpR13-0bjJO6IJvrpk", "ind-non-pegawai": "1IDwWNHRZ3YoY-txmgxg2zDoeWtZfp6Nb", "ind-driver-motor": "1_Urr_nA0kjl59lRGWaF66aeRLzWzLknS", "bs18": "1rMIbozduQVwSHFeqbKNbU2eKoKMBwl0n", "commitment": "1asPNXzeL0JB0Tv6er7mbHkaQLJtmuwiD", "ind-mobil-konvensional": "13clR1YJGKkh0aHTeMrBbuxXdbwGdBtNw", "ind-mobil-listrik": "1m0cUbu_wJ_J9hPgxxwh-R8d2qvaOCGTF", "bs01": "10KvL7XZ_MVh2L8LNB-bk3whMUEloHCYU", "bs02": "1kli0rp2yu86zA-98iqliUKSaXCfijjs3", "bs03": "1rsxhUjbX8YuOTjigPWRCdD4-ZZfWVBRy", "bs04": "1J1831NYebERN-cgPhjuE2sHzvtPu8WqP", "bs05": "1SXf-vPQiCAA_KMB4OVM07aRJsz5clrNa", "bs06": "126ZURJpEe3OjebJCF65L_jpyXve9Uym5", "bs07": "192Pi5ZeKn9MZoRehWb-qcTHyFwkXxtAg", "bs08": "1gV9ApBmFIhrMzqizxQIHeOde0LfgRuac", "bs09": "1qpsrmmculiDUvyvulY1ERDxSfOBP5Jqg", "bs10": "1aYRLFq3p5vZZ-xTNAb_ZrZx7JLWLuo6d", "bs11": "1F09pETJMah1nfpELuztQJe2t29y5baQV", "bs12": "1F93ZgBWYiaeLJNwfWPoCrEIkVtbeDZkV", "bs13": "1tTz8qcJR2WsG-EILLPksj17J8oz2zDuv", "bs14": "1GcpTOk9C8-w9ZRPgZ9H1m2NrtqwKeEpj", "bs15": "1t1_FFI-8yi7pkuoeJmJ0q0MAH3hGqHfQ", "bs16": "1CnZ9Xj_R-EoJzUtvc45_Td1XLaraLvek", "bs17": "1e_Cl63E_WtsjXokn7g0fk-mto0ixUV7u", "bs19": "1X8UVJs4UJTg-G8yuLK9zjS3r_EAbpfi3", "bs20": "1rGrFCL0SVmi2d5JODqcaVLK1CDQg6Ifg"};
+window.GSR_IMG = {"ppe.jpg": "1ifemEVf8RY1fX66UaZgkUn6LB0wto-fk", "care-bg.jpg": "1EqgGCDx0fmt0NiK9DRxMAUoabS-sOQ4f", "rule-1.jpg": "1aEArcXQwVE6G2Z2il07cH0YIa6ceMp5M", "rule-2.jpg": "1C4Hm3jCn9hB2nGXJU3I3gmfG8FmdYN-N", "rule-3.jpg": "1zPiUP75WytNFE1bc0lwYuggj62kLuNHl", "rule-4.jpg": "11zxLfjA2iPTRaHXaBYMS-vWfzf0bt0N-", "rule-5.jpg": "1Wm_FqzCTlZ9e-toxAPXqZHVWXeD5lUIj", "rule-6.jpg": "1VPpPGVKIB9r1yj9v3VdZqcXxmk6kYhpb", "rule-7.jpg": "1-8K66xL6z_ZGJUuYj3MqQc9QflDdiLV8", "rule-8.jpg": "1ahIw1JsQ9iNgv4pGMO5YL2KDvOxcfXve", "rule-9.jpg": "1J-6dkzrKajBkr5w-3BIspOQ_Y0mqUCew"};
+(function () {
+  var D = window.GSR_DATA;
+  [
+    { id: "bs18", judul: "Safety Driving: mobil listrik", grup: "Basic Safety", dur: 0, ket: "Video Safety Driving untuk mobil listrik." },
+    { id: "commitment", judul: "Safety Commitment", grup: "Golden Rules CARE", dur: 0, ket: "Video Safety Commitment IDSurvey." },
+    { id: "ind-mobil-konvensional", judul: "Safety Induction IDSurvey: mobil konvensional", grup: "Safety Induction", dur: 0, ket: "Induksi keselamatan untuk pengguna mobil konvensional IDSurvey." },
+    { id: "ind-mobil-listrik", judul: "Safety Induction IDSurvey: mobil listrik", grup: "Safety Induction", dur: 0, ket: "Induksi keselamatan untuk pengguna mobil listrik IDSurvey." }
+  ].forEach(function (v) { D.videos.push(v); });
+  var r4 = D.rules.filter(function (r) { return r.no === 4; })[0];
+  if (r4) r4.videos = ["bs17", "bs18", "bs19", "ind-driver-motor", "ind-mobil-konvensional", "ind-mobil-listrik"];
+})();
+
+</script>
+<script>
+/* Golden Safety Rules IDSurvey Group: logika halaman. Isi ada di data.js. */
+(function () {
+  "use strict";
+  var D = window.GSR_DATA;
+  var app = document.getElementById("app");
+  var S = { entity: "IDS", q: "", sq: "", sjenis: "all", sent: "mine", quiz: { i: 0, picks: [], save: "" }, cek: { stage: "pilih", acts: [], ans: {} } };
+  var timer = null;
+  var firstRoute = true;
+
+  /* ---------- utilitas ---------- */
+  function esc(t) {
+    return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  /* ---------- penyimpanan hasil kuis (db) ---------- */
+  var PROF = null;
+  var DBX = { db: null, uid: null, admin: false, ready: false, p: null };
+  function initDb() {
+    if (!window.claude || typeof window.claude.use !== "function") { DBX.ready = true; DBX.p = Promise.resolve(); return; }
+    DBX.p = Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (r) {
+      DBX.db = r[0] || null;
+      var u = r[1];
+      return u ? Promise.all([u.id(), u.canEdit()]) : [null, false];
+    }).then(function (x) {
+      DBX.uid = x[0] || null; DBX.admin = !!x[1]; DBX.ready = true;
+      var f = document.getElementById("foot-hasil");
+      if (DBX.admin && DBX.db && !f) {
+        var m = document.getElementById("foot-meta");
+        if (m) { m.insertAdjacentHTML("afterend", '<p class="foot-meta" id="foot-hasil"><a href="#hasil">Hasil kuis (khusus pengelola)</a></p>'); }
+      }
+      if ((location.hash || "") === "#hasil") renderHasil();
+    }).catch(function () { DBX.ready = true; });
+  }
+  function withTimeout(p, ms) {
+    return Promise.race([p, new Promise(function (res) { setTimeout(function () { res("timeout"); }, ms); })]);
+  }
+  function quizScore() {
+    var Q = D.kuis, st = S.quiz, score = 0, salah = [];
+    Q.forEach(function (q, k) { if (st.picks[k] === q.a) score++; else if (salah.indexOf(q.rule) < 0) salah.push(q.rule); });
+    return { score: score, total: Q.length, salah: salah.sort(function (x, y) { return x - y; }) };
+  }
+  function saveQuiz() {
+    var st = S.quiz;
+    if (!PROF || st.save === "proses" || st.save === "ok") return;
+    st.save = "proses";
+    var sc = quizScore(), picks = st.picks.slice();
+    var cfg = window.GSR_CONFIG || {};
+    if (cfg.endpoint) {
+      var payload = {
+        waktu: new Date().toISOString(), nama: PROF.nama, perusahaan: PROF.perusahaan, posisi: PROF.posisi,
+        skor: sc.score, total: sc.total, persen: Math.round(sc.score / sc.total * 100),
+        salahAturan: sc.salah.join(","), jawaban: picks.map(function (v) { return v == null ? "" : String.fromCharCode(65 + v); }).join("")
+      };
+      withTimeout(fetch(cfg.endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }), 15000).then(function (r) {
+        st.save = r === "timeout" ? "gagal" : "ok";
+      }).catch(function () { st.save = "gagal"; }).then(function () {
+        if ((location.hash || "") === "#kuis") renderQuiz();
+      });
+      return;
+    }
+    withTimeout(DBX.p, 12000).then(function () {
+      if (!DBX.db || !DBX.uid) { st.save = "tidak"; return; }
+      var ref = DBX.db.doc("hasil/" + DBX.uid);
+      return ref.get().then(function (snap) {
+        var old = snap.exists ? (snap.data() || {}) : {};
+        var waktu = new Date().toISOString();
+        var riwayat = Array.isArray(old.riwayat) ? old.riwayat.slice(-19) : [];
+        riwayat.push({ skor: sc.score, waktu: waktu });
+        return ref.set({
+          nama: PROF.nama, perusahaan: PROF.perusahaan, posisi: PROF.posisi,
+          skor: sc.score, total: sc.total, persen: Math.round(sc.score / sc.total * 100),
+          salahAturan: sc.salah, jawaban: picks, waktu: waktu,
+          percobaan: (+old.percobaan || 0) + 1, riwayat: riwayat
+        });
+      }).then(function () { st.save = "ok"; });
+    }).catch(function () { st.save = "gagal"; }).then(function () {
+      if ((location.hash || "") === "#kuis") renderQuiz();
+    });
+  }
+  function saveNote() {
+    var s = S.quiz.save;
+    if (s === "proses") return '<p class="fine" role="status">Menyimpan hasil...</p>';
+    if (s === "ok") return '<p class="fine save-ok" role="status">Hasil terkirim atas nama ' + esc(PROF.nama) + " (" + esc(PROF.perusahaan) + "). Hanya pengelola yang dapat melihatnya.</p>";
+    if (s === "tidak") return '<p class="fine" role="status">Hasil belum tersimpan karena penyimpanan hasil belum diaktifkan oleh pengelola.</p><div class="actions"><button type="button" class="btn" data-act="quiz-save">Coba simpan lagi</button></div>';
+    if (s === "gagal") return '<p class="fine" role="status">Hasil gagal terkirim. Periksa koneksi lalu coba lagi.</p><div class="actions"><button type="button" class="btn" data-act="quiz-save">Coba simpan lagi</button></div>';
+    return "";
+  }
+  function quizSummary() {
+    var sc = quizScore(), tgl = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    return "HASIL KUIS GOLDEN SAFETY RULES, " + tgl + "\nNama: " + PROF.nama + "\nPerusahaan: " + PROF.perusahaan + "\nPosisi: " + PROF.posisi + "\nSkor: " + sc.score + " dari " + sc.total + " (" + Math.round(sc.score / sc.total * 100) + "%)";
+  }
+
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function byId(id) { return document.getElementById(id); }
+  function ent() { return D.entitas.filter(function (e) { return e.k === S.entity; })[0] || D.entitas[0]; }
+  function ruleByNo(n) { return D.rules.filter(function (r) { return r.no === n; })[0]; }
+  function stdById(id) { return D.standar.filter(function (s) { return s.id === id; })[0]; }
+  function rulesFor(stdId) { return D.rules.filter(function (r) { return r.refs.indexOf(stdId) > -1; }); }
+  function revTxt(s) {
+    var t = s.rev && s.rev !== "-" ? "revisi " + s.rev : "";
+    if (s.berlaku) t += (t ? " · " : "") + "berlaku " + s.berlaku;
+    return t;
+  }
+  function norm(t) { return String(t || "").toLowerCase(); }
+  function toast(msg) {
+    var t = byId("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toast.h);
+    toast.h = setTimeout(function () { t.classList.remove("on"); }, 2600);
+  }
+  function save() {
+    try { localStorage.setItem("gsr-entitas", S.entity); } catch (e) { /* tidak apa-apa */ }
+  }
+
+  /* ---------- ikon ---------- */
+  var ICON = {
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--ok)"/><path d="M6.5 12.5l3.8 3.8 7.2-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    cross: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--no)"/><path d="M7.5 7.5l9 9M16.5 7.5l-9 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z" fill="currentColor"/></svg>',
+    replay: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6.5 12 11V8a5 5 0 1 1-5 5H5a7 7 0 1 0 7-8z" fill="currentColor"/></svg>'
+  };
+  function sign(tipe) {
+    var s = {
+      wajib: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--info)"/><path d="M6.8 12.4l3.5 3.5 6.9-7.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      larangan: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="var(--no)" stroke-width="3"/><path d="M5.3 18.7L18.7 5.3" stroke="var(--no)" stroke-width="3"/></svg>',
+      waspada: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5L22.5 21H1.5z" fill="var(--gold)" stroke="#14110a" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9v6" stroke="#14110a" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.8" r="1.3" fill="#14110a"/></svg>',
+      aman: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="var(--ok)"/><path d="M6.5 12.4l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    };
+    return s[tipe] || "";
+  }
+
+
+
+  /* ---------- versi Apps Script: video dan gambar dari Google Drive ---------- */
+  var LOGO = {"care": "data:image/webp;base64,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", "idsurvey": "data:image/webp;base64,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", "bki": "data:image/webp;base64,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", "sci": "data:image/webp;base64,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", "si": "data:image/webp;base64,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"}; window.__GSR_LOGO = LOGO;
+  function driveId(v) { return (window.GSR_DRIVE || {})[v.id] || ""; }
+  function posterOf(v) { var i = driveId(v); return i ? "https://drive.google.com/thumbnail?id=" + i + "&sz=w480" : ""; }
+  function gimg(n) { var i = (window.GSR_IMG || {})[n]; return i ? "https://drive.google.com/thumbnail?id=" + i + "&sz=w1600" : ""; }
+  function embedUrl(v) { return "https://drive.google.com/file/d/" + driveId(v) + "/preview"; }
+  /* ---------- video ---------- */
+  function vidById(id) { return D.videos.filter(function (v) { return v.id === id; })[0]; }
+  function fmtDur(sec) { return sec ? Math.floor(sec / 60) + ":" + pad(sec % 60) : ""; }
+  function playerVideo(v) {
+    return '<div class="player vplayer"><div class="tape" aria-hidden="true"></div>' +
+      '<iframe class="vframe" src="' + embedUrl(v) + '" title="' + esc(v.judul) + '" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>';
+  }
+  function mediaHTML(r) {
+    var vs = (r.videos || []).map(vidById).filter(Boolean), out = "";
+    if (!vs.length) return "";
+    out = playerVideo(vs[0]) + '<p class="muted vcap" id="vcap">' + esc(vs[0].judul) + " · " + fmtDur(vs[0].dur) + "</p>";
+    if (vs.length > 1) {
+      out += '<div class="vchips" role="group" aria-label="Pilih video">' + vs.map(function (v, i) {
+        return '<button type="button" class="vchip" data-vid="' + v.id + '" aria-pressed="' + (i === 0) + '">' + esc(v.judul) + " <small>" + fmtDur(v.dur) + "</small></button>";
+      }).join("") + "</div>";
+    }
+    return out;
+  }
+  function terkaitHTML(r) {
+    var ter = (r.terkait || []).map(vidById).filter(Boolean);
+    if (!ter.length) return "";
+    return '<section class="box"><h3>Video terkait</h3><ul class="vlist">' + ter.map(function (v) {
+      return '<li><a href="#video-' + v.id + '">' + esc(v.judul) + '</a> <span class="muted">' + fmtDur(v.dur) + "</span></li>";
+    }).join("") + '</ul><p class="fine">Topiknya berdekatan, bukan video khusus untuk aturan ini.</p></section>';
+  }
+  function partners(lab) {
+    return '<div class="partners"><span class="lab">' + (lab || "Satu grup, satu standar keselamatan") + '</span><span class="logos">' +
+      '<img src="' + LOGO.idsurvey + '" alt="IDSurvey" class="lg-ids"><img src="' + LOGO.bki + '" alt="BKI, Biro Klasifikasi Indonesia"><img src="' + LOGO.sci + '" alt="Sucofindo"><img src="' + LOGO.si + '" alt="Surveyor Indonesia"></span></div>';
+  }
+  function cineCare() {
+    var c = D.care;
+    return '<section class="cine-care" style="--bgimg:url(' + gimg('care-bg.jpg') + ')"><div class="in">' +
+      '<p class="sm">Empat perilaku, satu budaya selamat</p><img class="clogo" src="' + LOGO.care + '" alt="Logo CARE, HSE Golden Rules IDSurvey">' +
+      '<h2><b>C</b>ommitment. <b>A</b>ware. <b>R</b>espect. Interven<b>E</b>.</h2>' +
+      '<p class="lead">' + esc(c.dasar) + '</p><a class="cta" href="#care">Tonton video CARE <span aria-hidden="true">&#8599;</span></a>' +
+      '<ul class="care4">' + c.perilaku.map(function (p) {
+        return '<li><a class="glass" href="#care"><span class="l" aria-hidden="true">' + esc(p.h) + '</span><h3>' + esc(p.nama) + '</h3><span class="al">' + esc(p.alias) + '</span><p>' + esc(p.ringkas) + "</p></a></li>";
+      }).join("") + "</ul></div></section>";
+  }
+  function setNav(k) {
+    document.querySelectorAll("[data-nav]").forEach(function (a) {
+      if (a.getAttribute("data-nav") === k) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+  }
+
+  /* ---------- beranda ---------- */
+  function ruleCard(r) {
+    return '<li><a class="card" href="#rule-' + r.no + '">' +
+      '<span class="plate" aria-hidden="true">' + pad(r.no) + "</span>" +
+      '<span class="card-body">' +
+      '<span class="tag">' + sign(r.tipe) + esc(D.tipe[r.tipe]) + "</span>" +
+      "<h3>" + esc(r.nama) + "</h3>" +
+      '<span class="alias">' + esc(r.alias) + "</span>" +
+      "<p>" + esc(r.inti) + "</p>" +
+      ((r.videos && r.videos.length) ? '<span class="watch">' + ICON.play.replace("<svg", '<svg style="color:var(--ink)"') + "Tonton " + fmtDur(vidById(r.videos[0]).dur) + "</span>" : "") +
+      "</span></a></li>";
+  }
+  function matchRule(r, q) {
+    if (!q) return true;
+    var hay = norm([r.nama, r.alias, r.inti, r.definisi, D.tipe[r.tipe], r.lakukan.join(" "), r.jangan.join(" ")].join(" "));
+    return q.split(/\s+/).every(function (w) { return hay.indexOf(w) > -1; });
+  }
+  function matchStd(s, q) {
+    if (!q) return true;
+    var hay = norm([s.no, s.judul, s.jenis, s.topik, s.entitas].join(" "));
+    return q.split(/\s+/).every(function (w) { return hay.indexOf(w) > -1; });
+  }
+  function homeVideos() {
+    var first = D.videos[0];
+    var grups = D.videos.map(function (v) { return v.grup; }).filter(function (g, k, a) { return a.indexOf(g) === k; });
+    return '<section class="cs-video"><div class="in"><div class="cs-h"><div><span class="sm">Pustaka video</span><h2>Tonton, <em>lalu terapkan.</em></h2></div><span class="swipe">' + D.videos.length + ' video</span></div>' +
+      '<div class="hv" id="hv">' + playerVideo(first) + '<p class="muted vcap" id="vcap">' + esc(first.judul) + " · " + fmtDur(first.dur) + " · " + esc(first.grup) + "</p></div>" +
+      grups.map(function (g) {
+        return '<h3 class="vg">' + esc(g) + '</h3><ul class="vgrid">' + D.videos.filter(function (v) { return v.grup === g; }).map(function (v) {
+          return '<li><button type="button" class="vcard" data-vid="' + v.id + '" data-up="1" aria-pressed="' + (v.id === first.id) + '"><img src="' + posterOf(v) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span class="vt">' + esc(v.judul) + '</span><span class="vd">' + fmtDur(v.dur) + "</span></button></li>";
+        }).join("") + "</ul>";
+      }).join("") + "</div></section>";
+  }
+  function rulesTrack() {
+    return '<section class="cs"><div class="in"><div class="cs-h"><div><span class="sm">Standar Operasi Kritis (Life Saving Rules)</span><h2>' + D.rules.length + ' aturan. <em>Satu per satu.</em></h2></div>' +
+      '<div class="swipe">Geser untuk lihat semua <button type="button" data-scroll="1" aria-label="Geser ke kanan">&rarr;</button></div></div></div>' +
+      '<ul class="rs-track" id="rs-track" tabindex="0" aria-label="Daftar aturan, geser ke samping">' + D.rules.map(function (r) {
+        var hasV = r.videos && r.videos.length, img = hasV ? ' has-img" style="--img:url(' + gimg('rule-' + r.no + '.jpg') + ')' : "";
+        return '<li><a class="rs' + img + '" href="#rule-' + r.no + '"><span class="rs-top"><span class="tag">' + sign(r.tipe) + esc(D.tipe[r.tipe]) + '</span><span class="rs-go">' + (hasV ? "Tonton " + fmtDur(vidById(r.videos[0]).dur) : "Baca") + ' &#8599;</span></span>' +
+          '<span class="rs-no" aria-hidden="true">' + pad(r.no) + '</span><span class="rs-b"><span class="rs-name">' + esc(r.nama) + '</span><span class="rs-al">' + esc(r.alias) + '</span><span class="rs-in">' + esc(r.inti) + "</span></span></a></li>";
+      }).join("") + "</ul></section>";
+  }
+  function homeResults() {
+    var q = norm(S.q).trim();
+    if (!q) return rulesTrack() + homeVideos();
+    var rs = D.rules.filter(function (r) { return matchRule(r, q); });
+    var out = '<div class="in"><div class="sec-h"><h2>Hasil pencarian</h2><span>' + rs.length + " dari " + D.rules.length + " aturan</span></div>";
+    out += rs.length
+      ? '<ul class="grid">' + rs.map(ruleCard).join("") + "</ul>"
+      : '<p class="empty">Tidak ada aturan yang cocok dengan "' + esc(S.q) + '". Coba kata lain, misalnya "APD" atau "ruang".</p>';
+    var ss = D.standar.filter(function (s) { return matchStd(s, q); }).slice(0, 5);
+    if (ss.length) {
+      out += '<div class="sec-h"><h2>Standar terkait</h2><a href="#pustaka-standar">Buka pustaka</a></div><ul class="std">' +
+        ss.map(function (s) {
+          return '<li><span class="no">' + esc(s.no) + "</span><h3>" + esc(s.judul) + '</h3><div class="chips"><span class="chip">' + esc(s.jenis) + '</span><span class="chip">' + esc(s.entitas === "Semua" ? "Semua entitas" : s.entitas) + "</span></div></li>";
+        }).join("") + "</ul>";
+    }
+    return out + "</div>";
+  }
+  function renderHome() {
+    setNav("beranda");
+    document.title = "Golden Safety Rules IDSurvey Group";
+    var names = ["Golden Safety Rules", "IDSurvey Group"];
+    var tick = names.map(function (n) { return "<span>" + esc(n) + '</span><i aria-hidden="true">&#9670;</i>'; }).join("");
+    tick = tick + tick + tick;
+    app.innerHTML =
+      '<div class="home">' +
+      '<section class="cine-hero"><img class="ch-bgimg" src="' + gimg('ppe.jpg') + '" onerror="this.style.display=\'none\'" alt="Seragam dan perlengkapan keselamatan: kemeja, coverall, helm, pelindung telinga, kacamata, sepatu, sarung tangan, full body harness, respirator, dan rompi"><div class="ch-shade" aria-hidden="true"></div>' +
+      '<div class="in ch-words"><h1 class="ch-w">Satu menit.<span class="ch-cap">Tonton video aturan dan perilaku CARE.</span></h1>' +
+      '<h1 class="ch-w m">Satu aturan.<span class="ch-cap">' + D.rules.length + ' standar operasi kritis, dari pedoman ' + esc(D.meta.dok) + '.</span><a class="pill-lime" href="#cek-kesiapan">Cek kesiapan kerja <span aria-hidden="true">&#8599;</span></a></h1>' +
+      '<h1 class="ch-w r">Selamat sampai tujuan.<span class="ch-cap">Mudah dibuka dari HP.</span></h1></div></section>' +
+      '<div class="marq" aria-hidden="true"><div class="tk">' + tick + tick + '</div></div>' +
+      '<div class="in">' + partners() + '</div>' +
+      cineCare() +
+      '<section class="cs cs-search"><div class="in"><div class="cs-h"><div><span class="sm">Cari</span><h2>Temukan <em>aturan.</em></h2></div></div>' +
+      '<div class="search"><input id="q" type="search" placeholder="Misalnya: ketinggian, ruang terbatas, APD" aria-label="Cari aturan atau standar" value="' + esc(S.q) + '" autocomplete="off"></div>' +
+      '<p class="notice"><b>Versi prototipe.</b> ' + esc(D.catatan) + '</p></div></section>' +
+      '<div id="results" aria-live="polite">' + homeResults() + "</div>" +
+      '<section class="cs"><div class="in"><div class="sec-h"><h2>Lanjut ke</h2></div>' +
+      '<ul class="quick">' +
+      '<li><a href="#pustaka-standar"><div>Pustaka standar<span>Prosedur, regulasi, dan ISO yang jadi rujukan</span></div><b aria-hidden="true">&rarr;</b></a></li>' +
+      '<li><a href="#video"><div>Pustaka video<span>' + D.videos.length + ' video Golden Rules CARE, Basic Safety, dan induksi</span></div><b aria-hidden="true">&rarr;</b></a></li>' +
+      '<li><a href="#cek-kesiapan"><div>Cek kesiapan kerja<span>Periksa kesiapan Anda sesuai prosedur keselamatan sebelum mulai bekerja</span></div><b aria-hidden="true">&rarr;</b></a></li>' +
+      '<li><a href="#kuis"><div>Kuis singkat<span>' + D.kuis.length + ' soal, hasil langsung tampil</span></div><b aria-hidden="true">&rarr;</b></a></li>' +
+      "</ul></div></section></div>";
+    byId("q").addEventListener("input", function (e) {
+      S.q = e.target.value;
+      byId("results").innerHTML = homeResults();
+    });
+  }
+
+  /* ---------- halaman satu rule ---------- */
+  function scenes(r) {
+    return [
+      { lab: "Kejadian", html: '<p class="txt">' + esc(r.hook) + "</p>" },
+      { lab: "Aturan " + pad(r.no), html: '<p class="txt big" style="font-size:clamp(1.4rem,4.2vw,2.3rem)">' + esc(r.nama) + '</p><p class="txt">' + esc(r.inti) + "</p>" },
+      { lab: "Lakukan", html: "<ul>" + r.lakukan.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" },
+      { lab: "Penutup", html: '<p class="txt big">' + esc(D.tagline) + "</p>" }
+    ];
+  }
+  function playerHTML(r) {
+    if (r.video) {
+      return '<div class="player"><div class="tape" aria-hidden="true"></div><video controls playsinline preload="metadata" src="' + esc(r.video) + '"></video></div>';
+    }
+    return '<div class="player" id="player"><div class="tape" aria-hidden="true"></div>' +
+      '<div class="screen" id="screen" aria-live="polite"></div>' +
+      '<div class="pbar"><button type="button" class="pbtn" id="pplay" aria-label="Putar pratinjau"></button>' +
+      '<div class="segs" id="segs"></div><span class="pcount" id="pcount"></span></div></div>';
+  }
+  function startPlayer(r) {
+    var sc = scenes(r), cur = 0, playing = false, DUR = 4200;
+    var screen = byId("screen"), segs = byId("segs"), btn = byId("pplay"), cnt = byId("pcount");
+    if (!screen) return;
+    function draw() {
+      screen.innerHTML = '<span class="lab">' + esc(sc[cur].lab) + "</span>" + sc[cur].html + '<span class="badge">Pratinjau naskah</span>';
+      segs.innerHTML = sc.map(function (s, i) {
+        var cls = "seg" + (i < cur ? " done" : "") + (i === cur ? " cur" + (playing ? " run" : "") : "");
+        return '<button type="button" class="' + cls + '" data-scene="' + i + '" aria-label="Adegan ' + (i + 1) + ", " + esc(s.lab) + '" style="--dur:' + DUR + 'ms"><i></i></button>';
+      }).join("");
+      cnt.textContent = "Adegan " + (cur + 1) + " dari " + sc.length;
+      btn.innerHTML = playing ? ICON.pause : (cur === sc.length - 1 && !playing && ended ? ICON.replay : ICON.play);
+      btn.setAttribute("aria-label", playing ? "Jeda pratinjau" : "Putar pratinjau");
+    }
+    var ended = false;
+    function stop() { clearInterval(timer); timer = null; playing = false; }
+    function tick() {
+      if (cur < sc.length - 1) { cur++; draw(); }
+      else { stop(); ended = true; draw(); }
+    }
+    function play() {
+      if (ended) { cur = 0; ended = false; }
+      playing = true; draw();
+      clearInterval(timer);
+      timer = setInterval(tick, DUR);
+    }
+    btn.addEventListener("click", function () { if (playing) { stop(); draw(); } else play(); });
+    segs.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-scene]");
+      if (!b) return;
+      var was = playing;
+      stop(); ended = false; cur = +b.getAttribute("data-scene"); playing = false; draw();
+      if (was) play();
+    });
+    draw();
+  }
+  function talkText(r) {
+    return "SAFETY TALK, ATURAN " + pad(r.no) + ": " + r.nama.toUpperCase() + "\n\n" +
+      r.inti + "\n\n" +
+      "Menurut pedoman " + D.meta.dok + ": " + r.definisi + "\n\n" +
+      "Mulai dengan: " + r.hook + "\n\n" +
+      "LAKUKAN\n" + r.lakukan.map(function (x) { return "- " + x; }).join("\n") + "\n\n" +
+      "JANGAN\n" + r.jangan.map(function (x) { return "- " + x; }).join("\n") + "\n\n" +
+      "Contoh:\n" + D.entitas.map(function (x) { return "- " + x.s + ": " + r.contoh[x.k]; }).join("\n") + "\n\n" +
+      "Tanya peserta: apa yang bisa Anda lakukan hari ini supaya aturan ini berjalan di tempat kerja Anda?\n\n" +
+      D.tagline + ".";
+  }
+  function renderRule(no) {
+    var r = ruleByNo(no);
+    if (!r) { location.hash = "#beranda"; return; }
+    setNav("beranda");
+    document.title = "Aturan " + pad(r.no) + " " + r.nama + " | Golden Safety Rules IDSurvey Group";
+    var hasVid = !!(r.videos && r.videos.length);
+    var prev = ruleByNo(no - 1), next = ruleByNo(no + 1);
+    var refs = r.refs.map(stdById).filter(Boolean).map(function (s) {
+      return "<li><b>" + esc(s.no) + "</b><span>" + esc(s.judul) + '</span><small>' + esc(s.jenis) + (revTxt(s) ? " · " + esc(revTxt(s)) : "") + " · " + esc(s.sumber) + (s.catatan ? " · " + esc(s.catatan) : "") + "</small></li>";
+    }).join("");
+    app.innerHTML =
+      '<div class="wrap">' +
+      '<div class="crumb"><a href="#beranda">&larr; Semua aturan</a><span class="muted">Aturan ' + r.no + " dari " + D.rules.length + "</span></div>" +
+      '<div class="rule-head"><span class="plate" aria-hidden="true">' + pad(r.no) + '</span><div><span class="tag">' + sign(r.tipe) + esc(D.tipe[r.tipe]) + "</span>" +
+      "<h1>" + esc(r.nama) + '</h1><p class="alias-l">' + esc(r.alias) + '</p><p class="inti">' + esc(r.inti) + '</p><p class="meta"><span>Sumber: ' + esc(D.meta.dok) + " Rev " + esc(D.meta.rev) + "</span><span>Berlaku " + esc(D.meta.berlaku) + "</span></p></div></div>" +
+      '<div class="rule-grid' + (hasVid ? "" : " solo") + '">' + (hasVid ? "<div>" + mediaHTML(r) + "</div>" : "") +
+      '<div class="lists"><section class="box do"><h2>Lakukan</h2><ul class="ticks">' +
+      r.lakukan.map(function (x) { return "<li>" + ICON.check + "<span>" + esc(x) + "</span></li>"; }).join("") +
+      '</ul></section><section class="box dont"><h2>Jangan</h2><ul class="ticks">' +
+      r.jangan.map(function (x) { return "<li>" + ICON.cross + "<span>" + esc(x) + "</span></li>"; }).join("") +
+      "</ul></section></div></div>" +
+      '<p class="fine">Poin lakukan dan jangan adalah usulan praktis, belum bagian dari teks pedoman. HSE perlu menyetujuinya sebelum disebarkan.</p>' +
+      '<div class="stack">' +
+      '<section class="box def"><h3>Menurut pedoman</h3><p>' + esc(r.definisi) + "</p>" + (r.sumberDef ? '<p class="muted" style="margin-top:6px">Sumber definisi: ' + esc(r.sumberDef) + "</p>" : "") + "</section>" +
+      terkaitHTML(r) +
+      '<section class="box"><h3>Contoh di tiap unit</h3><ul class="vlist">' + D.entitas.map(function (x) { return "<li><b>" + esc(x.s) + ":</b> " + esc(r.contoh[x.k]) + "</li>"; }).join("") + '</ul><p class="muted" style="margin-top:6px">Contoh ilustrasi. PIC HSE tiap entitas mengganti dengan kasus nyata di unitnya.</p></section>' +
+      '<section class="box"><h3>Dokumen rujukan</h3><ul class="refs">' + refs + '</ul><p style="margin-top:8px"><a href="#pustaka-standar">Buka pustaka standar</a></p></section>' +
+      '<section class="box"><h3>Untuk atasan dan safety talk</h3><div class="actions"><button type="button" class="btn primary" id="copy-talk">Salin materi safety talk</button><a class="btn" href="#cek-kesiapan">Cek kesiapan kerja</a><a class="btn" href="#kuis">Uji pemahaman</a></div>' +
+      '<details class="script" id="script"><summary>Lihat isi materi</summary><pre>' + esc(talkText(r)) + "</pre></details></section>" +
+      '<section class="box"><h3>Kontak HSE</h3><p class="contact">Nama, nomor telepon atau WhatsApp, dan lokasi kantor HSE tiap entitas diisi oleh PIC HSE masing-masing.</p></section>' +
+      "</div>" +
+      '<nav class="pn" aria-label="Aturan lain">' +
+      (prev ? '<a class="prev" href="#rule-' + prev.no + '"><small>&larr; Sebelumnya</small>' + pad(prev.no) + " " + esc(prev.nama) + "</a>" : '<span class="none"></span>') +
+      (next ? '<a class="next" href="#rule-' + next.no + '"><small>Berikutnya &rarr;</small>' + pad(next.no) + " " + esc(next.nama) + "</a>" : '<a class="next" href="#cek-kesiapan"><small>Selesai</small>Cek kesiapan kerja</a>') +
+      "</nav></div>";
+    byId("copy-talk").addEventListener("click", function () {
+      var txt = talkText(r);
+      var done = function () { toast("Materi safety talk tersalin"); };
+      var fail = function () { byId("script").open = true; toast("Tidak bisa menyalin otomatis. Pilih teks di bawah."); };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fail);
+        else fail();
+      } catch (err) { fail(); }
+    });
+  }
+
+  /* ---------- pustaka standar ---------- */
+  function stdList() {
+    var q = norm(S.sq).trim();
+    var rows = D.standar.filter(function (s) {
+      if (S.sjenis !== "all" && s.jenis !== S.sjenis) return false;
+      return matchStd(s, q);
+    });
+    var html = '<p class="muted" style="margin-top:10px" aria-live="polite">' + rows.length + " dokumen ditampilkan</p>";
+    html += rows.length
+      ? '<ul class="std">' + rows.map(function (s) {
+        var rs = rulesFor(s.id).map(function (r) { return '<a class="chip" href="#rule-' + r.no + '">Aturan ' + pad(r.no) + "</a>"; }).join("");
+        var entName = s.entitas === "Semua" ? "Semua entitas" : (D.entitas.filter(function (x) { return x.k === s.entitas; })[0] || {}).s;
+        return "<li>" +
+          '<span class="no">' + esc(s.no) + "</span><h3>" + esc(s.judul) + "</h3>" +
+          '<div class="chips"><span class="chip">' + esc(s.jenis) + '</span><span class="chip">' + esc(entName) + '</span><span class="chip">' + esc(s.topik) + '</span>' + (revTxt(s) ? '<span class="chip">' + esc(revTxt(s)) + "</span>" : "") +
+          (s.status === "contoh" ? '<span class="chip ex">Contoh</span>' : "") + "</div>" +
+          (s.catatan ? '<p class="muted">' + esc(s.catatan) + "</p>" : "") +
+          (rs ? '<div class="chips"><span class="linkslot">Terkait:</span>' + rs + "</div>" : "") +
+          '<p class="linkslot">' + (s.tautan ? '<a href="' + esc(s.tautan) + '">Buka di ' + esc(s.sumber) + "</a>" : "Sumber: " + esc(s.sumber) + ". Tautan dokumen diisi admin.") + "</p>" +
+          "</li>";
+      }).join("") + "</ul>"
+      : '<p class="empty">Tidak ada dokumen yang cocok. Ubah kata kunci atau filter.</p>';
+    return html;
+  }
+  function renderPustaka() {
+    setNav("pustaka");
+    document.title = "Pustaka standar | Golden Safety Rules IDSurvey Group";
+    var jenis = D.standar.map(function (s) { return s.jenis; }).filter(function (j, k, a) { return a.indexOf(j) === k; });
+    var multiEnt = D.standar.some(function (s) { return s.entitas !== "Semua"; });
+    app.innerHTML =
+      '<div class="wrap"><section class="hero" style="padding-bottom:0"><h1 style="max-width:none">Pustaka <em>standar</em></h1>' +
+      '<p class="lead">Daftar rujukan di balik tiap aturan. Hub hanya menautkan ke dokumen resmi, sehingga revisi terbaru selalu yang dibuka.</p></section>' +
+      '<div class="filters' + (multiEnt ? "" : " two") + '">' +
+      '<div class="field"><label for="sq">Cari</label><input id="sq" type="search" placeholder="Nomor, judul, atau topik" value="' + esc(S.sq) + '" autocomplete="off"></div>' +
+      '<div class="field"><label for="sj">Jenis</label><select id="sj"><option value="all">Semua jenis</option>' +
+      jenis.map(function (j) { return '<option value="' + j + '"' + (S.sjenis === j ? " selected" : "") + ">" + j + "</option>"; }).join("") + "</select></div>" +
+      (multiEnt ? '<div class="field"><label for="se">Entitas</label><select id="se"><option value="mine"' + (S.sent === "mine" ? " selected" : "") + ">Umum dan " + esc(e.s) + '</option><option value="all"' + (S.sent === "all" ? " selected" : "") + ">Semua entitas</option></select></div>" : "") +
+      '</div><div id="stdres">' + stdList() + "</div></div>";
+    function upd() { byId("stdres").innerHTML = stdList(); }
+    byId("sq").addEventListener("input", function (ev) { S.sq = ev.target.value; upd(); });
+    byId("sj").addEventListener("change", function (ev) { S.sjenis = ev.target.value; upd(); });
+    if (byId("se")) byId("se").addEventListener("change", function (ev) { S.sent = ev.target.value; upd(); });
+  }
+
+  var COMPANIES = ["IDSurvey", "BKI", "SUCOFINDO", "Surveyor Indonesia", "Mitra kerja / vendor"];
+  /* ---------- kuis ---------- */
+  function renderQuiz() {
+    setNav("cek");
+    document.title = "Kuis pemahaman | Golden Safety Rules IDSurvey Group";
+    var Q = D.kuis, st = S.quiz, i = st.i;
+    var html = '<div class="wrap"><div class="quiz">';
+    if (!PROF) {
+      html += '<section class="hero" style="padding-bottom:0"><h1 style="max-width:none">Kuis <em>pemahaman</em></h1></section>' +
+        '<p class="lead" style="margin-top:12px;color:var(--muted)">' + Q.length + ' soal pilihan ganda dari sembilan standar operasi kritis. Isi data diri dulu sebelum mulai.</p>' +
+        '<form class="qform" data-form="quiz-profile" novalidate>' +
+        '<div class="field"><label for="f-nama">Nama lengkap</label><input id="f-nama" name="nama" type="text" maxlength="80" autocomplete="name" required></div>' +
+        '<div class="field"><label for="f-per">Asal perusahaan</label><select id="f-per" name="perusahaan" required><option value="">Pilih perusahaan</option>' + COMPANIES.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + "</option>"; }).join("") + '<option value="__lain">Lainnya (tulis sendiri)</option></select>' +
+        '<input id="f-per-lain" name="perusahaan_lain" type="text" maxlength="80" placeholder="Tulis nama perusahaan" hidden style="margin-top:8px"></div>' +
+        '<div class="field"><label for="f-pos">Posisi atau jabatan</label><input id="f-pos" name="posisi" type="text" maxlength="80" autocomplete="organization-title" required></div>' +
+        '<div class="actions" style="margin-top:16px"><button type="submit" class="btn primary">Mulai kuis</button></div>' +
+        '<p class="fine">Nama, perusahaan, dan posisi disimpan bersama skor Anda dan hanya dapat dilihat oleh pengelola hub. Hasil terkirim otomatis begitu Anda menekan Selesai.</p></form>';
+    } else if (i >= Q.length) {
+      var sc = quizScore(), pct = Math.round(sc.score / sc.total * 100), perRule = [];
+      Q.forEach(function (q, k) {
+        var pr = perRule.filter(function (x) { return x.no === q.rule; })[0];
+        if (!pr) { pr = { no: q.rule, nama: (ruleByNo(q.rule) || {}).nama || "", ok: 0, n: 0 }; perRule.push(pr); }
+        pr.n++; if (st.picks[k] === q.a) pr.ok++;
+      });
+      perRule.sort(function (x, y) { return x.no - y.no; });
+      html += '<section class="hero" style="padding-bottom:0"><h1 style="max-width:none">Hasil <em>kuis</em></h1></section>' +
+        '<p class="muted" style="margin-top:12px">' + esc(PROF.nama) + " &middot; " + esc(PROF.perusahaan) + " &middot; " + esc(PROF.posisi) + "</p>" +
+        '<div class="capaian"><div class="cap-pct">' + pct + '<small>%</small></div><div class="cap-txt"><b>Capaian jawaban benar</b><span>' + sc.score + " dari " + sc.total + ' soal dijawab benar</span></div></div>' +
+        '<div class="cap-bar" role="img" aria-label="Capaian ' + pct + ' persen"><i style="width:' + pct + '%"></i></div>' +
+        '<h2 class="cap-h">Capaian per aturan</h2><ul class="cap-rules">' + perRule.map(function (r) {
+          var pr = Math.round(r.ok / r.n * 100);
+          return '<li><span class="cr-no">' + pad(r.no) + '</span><span class="cr-nm">' + esc(r.nama) + '</span><span class="cr-v">' + r.ok + "/" + r.n + '</span><span class="cr-b"><i style="width:' + pr + '%"></i></span></li>';
+        }).join("") + "</ul>" +
+        '<div class="actions"><button type="button" class="btn primary" data-act="quiz-reset">Ulangi kuis</button><a class="btn" href="#beranda">Kembali ke aturan</a></div>' +
+        saveNote();
+    } else {
+      var q = Q[i], picked = st.picks[i], answered = picked !== undefined;
+      html += '<section class="hero" style="padding-bottom:0"><h1 style="max-width:none">Kuis <em>pemahaman</em></h1></section>' +
+        '<div class="qcount"><span>Soal ' + (i + 1) + " dari " + Q.length + '</span><span>Aturan ' + pad(q.rule) + "</span></div>" +
+        '<div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="' + Q.length + '" aria-valuenow="' + i + '"><i style="width:' + Math.round(i / Q.length * 100) + '%"></i></div>' +
+        "<h2>" + esc(q.q) + '</h2><ul class="opts">' +
+        q.o.map(function (o, k) {
+          var cls = "opt" + (answered && k === picked ? " sel" : "");
+          return '<li><button type="button" class="' + cls + '" data-pick="' + k + '" aria-pressed="' + (answered && k === picked ? "true" : "false") + '">' + esc(o) + "</button></li>";
+        }).join("") + "</ul>";
+      if (answered && i === Q.length - 1) {
+        html += '<div class="actions" style="margin-top:18px"><button type="button" class="btn primary" data-act="quiz-finish">Selesai</button></div>';
+      }
+      if (false) {
+        html += '<div class="why" role="status"><b>' + (picked === q.a ? "Tepat." : "Belum tepat.") + "</b> " + esc(q.why) + ' <a href="#rule-' + q.rule + '">Baca aturan ' + pad(q.rule) + '</a></div>' +
+          '<div class="actions" style="margin-top:14px"><button type="button" class="btn primary" data-act="quiz-next">' + (i === Q.length - 1 ? "Lihat hasil" : "Soal berikutnya") + "</button></div>";
+      }
+    }
+    html += "</div></div>";
+    app.innerHTML = html;
+  }
+
+  /* ---------- hasil kuis (khusus pengelola) ---------- */
+  function fmtWaktu(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? "" : d.toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+  var HASIL = [];
+  function renderHasil() {
+    setNav("cek");
+    document.title = "Hasil kuis | Golden Safety Rules IDSurvey Group";
+    var head = '<section class="hero" style="padding-bottom:0"><h1 style="max-width:none">Hasil <em>kuis</em></h1></section>';
+    if (!DBX.ready) {
+      app.innerHTML = '<div class="wrap"><div class="quiz wide">' + head + '<p class="fine" role="status">Memuat...</p></div></div>';
+      return;
+    }
+    if (!DBX.db || !DBX.admin) {
+      app.innerHTML = '<div class="wrap"><div class="quiz wide">' + head + '<p class="lead" style="margin-top:12px;color:var(--muted)">Hasil kuis dikumpulkan di Google Sheets milik pengelola hub.</p><div class="actions"><a class="btn" href="#beranda">Kembali</a></div></div></div>';
+      return;
+    }
+    app.innerHTML = '<div class="wrap"><div class="quiz wide">' + head + '<p class="fine" role="status">Memuat hasil...</p></div></div>';
+    withTimeout(DBX.db.collection("hasil").get(), 12000).then(function (snap) {
+      if (snap === "timeout") throw new Error("timeout");
+      HASIL = snap.docs.map(function (d) { return d.data() || {}; }).sort(function (x, y) { return String(y.waktu || "").localeCompare(String(x.waktu || "")); });
+      drawHasil(head);
+    }).catch(function () {
+      if ((location.hash || "") !== "#hasil") return;
+      app.innerHTML = '<div class="wrap"><div class="quiz wide">' + head + '<p class="fine">Hasil belum bisa dimuat. Coba lagi.</p><div class="actions"><button type="button" class="btn" data-act="hasil-reload">Muat ulang</button></div></div></div>';
+    });
+  }
+  function drawHasil(head) {
+    if ((location.hash || "") !== "#hasil") return;
+    var n = HASIL.length, avg = n ? Math.round(HASIL.reduce(function (s, r) { return s + (+r.persen || 0); }, 0) / n) : 0;
+    app.innerHTML = '<div class="wrap"><div class="quiz wide">' + head +
+      '<p style="margin-top:12px"><span class="score">' + n + '</span> <span class="muted">peserta' + (n ? ", rata-rata skor " + avg + "%" : "") + "</span></p>" +
+      (n ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nama</th><th>Perusahaan</th><th>Posisi</th><th>Skor</th><th>Percobaan</th><th>Terakhir</th><th>Perlu dipelajari</th></tr></thead><tbody>' +
+        HASIL.map(function (r) {
+          return "<tr><td>" + esc(r.nama) + "</td><td>" + esc(r.perusahaan) + "</td><td>" + esc(r.posisi) + "</td><td>" + esc(r.skor) + "/" + esc(r.total) + " (" + esc(r.persen) + "%)</td><td>" + esc(r.percobaan) + "</td><td>" + esc(fmtWaktu(r.waktu)) + "</td><td>" + esc((r.salahAturan || []).map(pad).join(", ") || "-") + "</td></tr>";
+        }).join("") + "</tbody></table></div>" : '<p class="lead" style="margin-top:12px;color:var(--muted)">Belum ada yang mengerjakan kuis.</p>') +
+      '<div class="actions" style="margin-top:16px">' + (n ? '<button type="button" class="btn primary" data-act="hasil-copy">Salin tabel (untuk Excel)</button>' : "") + '<button type="button" class="btn" data-act="hasil-reload">Muat ulang</button><a class="btn" href="#beranda">Kembali</a></div>' +
+      '<p class="fine">Skor terbaru per orang. Kolom "Perlu dipelajari" berisi nomor aturan dari soal yang dijawab salah.</p></div></div>';
+  }
+
+
+
+  /* ---------- cek kesiapan kerja ---------- */
+  function cekRules() {
+    var K = D.kesiapan, set = {};
+    if (S.cek.all) return D.rules.map(function (r) { return r.no; }).sort(function (x, y) { return x - y; });
+    K.dasar.forEach(function (n) { set[n] = true; });
+    S.cek.acts.forEach(function (id) {
+      var a = K.kerja.filter(function (k) { return k.id === id; })[0];
+      if (a) a.rules.forEach(function (n) { set[n] = true; });
+    });
+    return Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
+  }
+  function cekItems(rules) {
+    var out = [];
+    rules.forEach(function (n) { D.kesiapan.cek[n].forEach(function (t, i) { out.push({ no: n, i: i, key: n + "." + i, t: t }); }); });
+    return out;
+  }
+  function cekSummary(rules, items) {
+    var belum = items.filter(function (x) { return S.cek.ans[x.key] === 0; });
+    var tgl = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    var t = "CEK KESIAPAN KERJA, " + tgl + "\\n" + (belum.length ? "Status: BELUM SIAP (" + belum.length + " pertanyaan dijawab Belum)" : "Status: SIAP BEKERJA") + "\\n\\n";
+    rules.forEach(function (n) {
+      var r = ruleByNo(n);
+      t += pad(n) + " " + r.nama + "\\n" + cekItems([n]).map(function (x) { return "  [" + (S.cek.ans[x.key] === 1 ? "ya" : "BELUM") + "] " + x.t; }).join("\\n") + "\\n";
+    });
+    return t + "\\nCek mandiri, tidak menggantikan izin kerja, JSA, atau arahan HSE.";
+  }
+  function renderCek() {
+    setNav("cek");
+    document.title = "Cek kesiapan kerja | Golden Safety Rules IDSurvey Group";
+    var K = D.kesiapan, st = S.cek, html = '<div class="wrap"><div class="quiz cek">';
+    var head = '<section class="hero" style="padding-bottom:0"><h1 style="max-width:none">Cek <em>kesiapan kerja</em></h1></section>';
+    if (st.stage === "pilih") {
+      html += head + '<p class="lead" style="margin-top:12px;color:var(--muted)">Jawab pertanyaan berikut untuk memastikan Anda siap bekerja sesuai prosedur keselamatan. Pertanyaan mencakup seluruh materi dari sembilan standar operasi kritis.</p>' +
+        '<div class="actions" style="margin-top:18px"><button type="button" class="btn primary" data-act="cek-all">Cek seluruh materi (9 aturan, ' + cekItems(D.rules.map(function (r) { return r.no; })).length + ' pertanyaan)</button></div>' +
+        '<h2 style="margin-top:28px">Atau pilih sesuai pekerjaan Anda hari ini</h2>' +
+        '<p class="cek-base">Selalu dicek: ' + K.dasar.map(function (n) { return pad(n) + " " + esc(ruleByNo(n).nama); }).join(" dan ") + ".</p>" +
+        '<ul class="acts-list">' + K.kerja.map(function (k) {
+          var on = st.acts.indexOf(k.id) > -1;
+          return '<li><button type="button" class="act' + (on ? " on" : "") + '" data-cek-act="' + k.id + '" aria-pressed="' + on + '"><span class="chk" aria-hidden="true">' + (on ? "&#10003;" : "") + '</span><span><b>' + esc(k.label) + "</b><small>" + esc(k.ket) + "</small></span></button></li>";
+        }).join("") + "</ul>" +
+        '<div class="actions" style="margin-top:18px"><button type="button" class="btn" data-act="cek-go">Mulai cek sesuai pekerjaan (' + cekRules().length + " aturan)</button></div>" +
+        '<p class="fine">' + esc(K.catatan) + " Pertanyaan ini draf usulan dan perlu disetujui HSE sebelum dipakai sebagai acuan resmi.</p>";
+    } else {
+      var rules = cekRules(), items = cekItems(rules), done = items.filter(function (x) { return st.ans[x.key] !== undefined; }).length;
+      if (st.stage === "cek") {
+        html += head + '<div class="qcount"><span>' + done + " dari " + items.length + ' terjawab</span><span>' + rules.length + ' aturan</span></div>' +
+          '<div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="' + items.length + '" aria-valuenow="' + done + '"><i style="width:' + Math.round(done / items.length * 100) + '%"></i></div>' +
+          rules.map(function (n) {
+            var r = ruleByNo(n);
+            return '<section class="cek-rule"><div class="cek-h"><span class="plate" aria-hidden="true">' + pad(n) + '</span><div><h2>' + esc(r.nama) + '</h2><span class="alias">' + esc(r.alias) + "</span></div></div>" +
+              cekItems([n]).map(function (x) {
+                var a = st.ans[x.key];
+                return '<div class="cek-i"><p>' + esc(x.t) + '</p><div class="yn" role="group" aria-label="Jawaban"><button type="button" class="yes' + (a === 1 ? " on" : "") + '" data-cek="' + x.key + ':1" aria-pressed="' + (a === 1) + '">Ya</button><button type="button" class="no' + (a === 0 ? " on" : "") + '" data-cek="' + x.key + ':0" aria-pressed="' + (a === 0) + '">Belum</button></div></div>';
+              }).join("") + "</section>";
+          }).join("") +
+          '<div class="actions" style="margin-top:20px"><button type="button" class="btn primary" data-act="cek-result"' + (done < items.length ? " disabled" : "") + ">Lihat hasil</button><button type=\"button\" class=\"btn\" data-act=\"cek-back\">Ubah pilihan</button></div>" +
+          (done < items.length ? '<p class="fine">Jawab semua pertanyaan untuk melihat hasil.</p>' : "");
+      } else {
+        var belum = items.filter(function (x) { return st.ans[x.key] === 0; }), siap = !belum.length;
+        var byRule = {}; belum.forEach(function (x) { (byRule[x.no] = byRule[x.no] || []).push(x); });
+        html += '<section class="cek-res ' + (siap ? "ok" : "stop") + '" role="status"><span class="cek-badge" aria-hidden="true">' + (siap ? ICON.check : ICON.cross) + '</span><div><p class="cek-k">Hasil cek kesiapan</p><h1>' + (siap ? "Siap bekerja" : "Belum siap bekerja") + "</h1><p>" +
+          (siap ? "Semua " + items.length + " pertanyaan terjawab Ya. Tetap waspada dan ingatkan rekan bila melihat risiko." : belum.length + " dari " + items.length + " pertanyaan masih dijawab Belum. Selesaikan dulu sebelum mulai. Jangan memulai pekerjaan berbahaya tanpa izin dan pengaman yang lengkap.") + "</p></div></section>";
+        if (!siap) {
+          html += '<h2 class="cek-t">Yang perlu diselesaikan</h2>' + Object.keys(byRule).map(function (n) {
+            var r = ruleByNo(+n);
+            return '<section class="box cek-fix"><h3>' + pad(r.no) + " " + esc(r.nama) + "</h3><ul>" + byRule[n].map(function (x) { return "<li>" + ICON.cross + "<span>" + esc(x.t) + "</span></li>"; }).join("") + "</ul>" +
+              '<p class="muted" style="margin-top:8px"><b>Yang perlu dilakukan:</b> ' + r.lakukan.map(esc).join("; ") + '.</p><p style="margin-top:8px"><a href="#rule-' + r.no + '">Baca aturan ' + pad(r.no) + "</a></p></section>";
+          }).join("") + '<p class="fine">Bila ragu, hubungi atasan atau HSE. Untuk pekerjaan berbahaya, hentikan pekerjaan sampai semua syarat terpenuhi.</p>';
+        }
+        html += '<div class="actions" style="margin-top:20px"><button type="button" class="btn primary" data-act="cek-copy">Salin ringkasan</button><button type="button" class="btn" data-act="cek-reset">Cek ulang</button><a class="btn" href="#kuis">Uji pemahaman (kuis)</a></div>' +
+          '<p class="fine">' + esc(K.catatan) + "</p>";
+      }
+    }
+    html += "</div></div>";
+    var y = window.scrollY; app.innerHTML = html; window.scrollTo(0, y);
+  }
+
+  /* ---------- halaman CARE ---------- */
+  function renderCare() {
+    setNav("beranda");
+    document.title = "Golden Rules CARE | Golden Safety Rules IDSurvey Group";
+    var c = D.care, vc = vidById(c.video);
+    app.innerHTML =
+      '<div class="wrap"><div class="crumb"><a href="#beranda">&larr; Beranda</a></div>' +
+      '<section class="care-hero"><img src="' + LOGO.care + '" alt="Logo CARE, HSE Golden Rules IDSurvey"><div><h1>Golden Rules <em>CARE</em></h1>' +
+      '<p class="lead">' + esc(c.dasar) + "</p></div></section>" +
+      '<div class="rule-grid"><div>' + playerVideo(vc) + '<p class="muted vcap">' + esc(vc.judul) + " · " + fmtDur(vc.dur) + '</p></div>' +
+      '<div class="lists">' + c.perilaku.map(function (p) {
+        return '<section class="box def"><h3>' + esc(p.h) + " · " + esc(p.nama) + " (" + esc(p.alias) + ")</h3><p>" + esc(p.definisi) + "</p></section>";
+      }).join("") + "</div></div>" +
+      '<p class="fine">Sumber: ' + esc(c.sumber) + '.</p>' +
+      '<div class="actions" style="margin-top:14px"><a class="btn primary" href="#beranda">Lihat 9 standar operasi kritis</a><a class="btn" href="#video">Pustaka video</a></div></div>';
+  }
+
+  /* ---------- pustaka video ---------- */
+  function renderVideo(selId) {
+    setNav("video");
+    document.title = "Pustaka video | Golden Safety Rules IDSurvey Group";
+    var sel = vidById(selId) || D.videos[0];
+    var grups = D.videos.map(function (v) { return v.grup; }).filter(function (g, k, a) { return a.indexOf(g) === k; });
+    app.innerHTML =
+      '<div class="wrap"><section class="hero" style="padding-bottom:0"><h1 style="max-width:none">Pustaka <em>video</em></h1>' +
+      '<p class="lead">Semua video HSE IDSurvey dalam satu tempat. Pilih video, lalu putar.</p></section>' +
+      '<div class="rule-grid" style="margin-top:14px"><div>' + playerVideo(sel) + '<p class="muted vcap">' + esc(sel.judul) + " · " + fmtDur(sel.dur) + " · " + esc(sel.grup) + '</p></div>' +
+      '<div class="box"><h3>Tentang video ini</h3><p>' + esc(sel.ket) + "</p>" +
+      (D.rules.filter(function (r) { return (r.videos || []).indexOf(sel.id) > -1; }).map(function (r) { return '<p style="margin-top:8px"><a href="#rule-' + r.no + '">Aturan ' + pad(r.no) + " " + esc(r.nama) + "</a></p>"; }).join("")) +
+      "</div></div>" +
+      grups.map(function (g) {
+        return '<div class="sec-h"><h2>' + esc(g) + "</h2><span>" + D.videos.filter(function (v) { return v.grup === g; }).length + ' video</span></div><ul class="vgrid">' +
+          D.videos.filter(function (v) { return v.grup === g; }).map(function (v) {
+            return '<li><a class="vcard" href="#video-' + v.id + '"' + (v.id === sel.id ? ' aria-current="true"' : "") + '><img src="' + posterOf(v) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span class="vt">' + esc(v.judul) + '</span><span class="vd">' + fmtDur(v.dur) + "</span></a></li>";
+          }).join("") + "</ul>";
+      }).join("") + "</div>";
+  }
+
+  /* ---------- rute ---------- */
+  function route() {
+    clearInterval(timer); timer = null;
+    var h = (location.hash || "").replace(/^#/, "");
+    var m = /^rule-(\d+)$/.exec(h);
+    if (m) renderRule(+m[1]);
+    else if (h === "pustaka-standar") renderPustaka();
+    else if (h === "kuis") renderQuiz();
+    else if (h === "hasil") renderHasil();
+    else if (h === "cek-kesiapan") renderCek();
+    else if (h === "care") renderCare();
+    else if (h === "video") renderVideo();
+    else if (/^video-[a-z0-9-]+$/.test(h)) renderVideo(h.slice(6));
+    else renderHome();
+    app.classList.toggle("panel", !app.querySelector(".bento"));
+    if (!firstRoute) { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
+    firstRoute = false;
+  }
+
+  /* ---------- peristiwa ---------- */
+  app.addEventListener("click", function (e) {
+    var sb = e.target.closest("[data-scroll]");
+    if (sb) { var tr = byId("rs-track"); if (tr) tr.scrollBy({ left: 440, behavior: "smooth" }); return; }
+    var vb = e.target.closest("[data-vid]");
+    if (vb) {
+      var v = vidById(vb.getAttribute("data-vid")), el = app.querySelector("iframe.vframe");
+      if (v && el) {
+        el.src = embedUrl(v); el.title = v.judul;
+        var cap = byId("vcap"); if (cap) cap.textContent = v.judul + " · " + fmtDur(v.dur) + (vb.getAttribute("data-up") ? " · " + v.grup : "");
+        if (vb.getAttribute("data-up")) { el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+        app.querySelectorAll("[data-vid]").forEach(function (b) { b.setAttribute("aria-pressed", b === vb ? "true" : "false"); });
+      }
+      return;
+    }
+    var ca = e.target.closest("[data-cek-act]");
+    if (ca) {
+      var id = ca.getAttribute("data-cek-act"), ix = S.cek.acts.indexOf(id);
+      if (ix > -1) S.cek.acts.splice(ix, 1); else S.cek.acts.push(id);
+      renderCek(); return;
+    }
+    var cb = e.target.closest("[data-cek]");
+    if (cb) { var pr = cb.getAttribute("data-cek").split(":"); S.cek.ans[pr[0]] = +pr[1]; renderCek(); return; }
+    var p = e.target.closest("[data-pick]");
+    if (p && S.quiz.i < D.kuis.length) {
+      var last = S.quiz.i === D.kuis.length - 1;
+      if (!last && S.quiz.picks[S.quiz.i] !== undefined) return;
+      S.quiz.picks[S.quiz.i] = +p.getAttribute("data-pick");
+      if (!last) { S.quiz.i++; window.scrollTo(0, 0); }
+      renderQuiz();
+      return;
+    }
+    var a = e.target.closest("[data-act]");
+    if (!a) return;
+    var act = a.getAttribute("data-act");
+    if (act === "cek-all") { S.cek.all = true; S.cek.stage = "cek"; S.cek.ans = {}; renderCek(); window.scrollTo(0, 0); return; }
+    if (act === "cek-go") { S.cek.all = false; S.cek.stage = "cek"; S.cek.ans = {}; renderCek(); window.scrollTo(0, 0); return; }
+    if (act === "cek-back") { S.cek.stage = "pilih"; renderCek(); window.scrollTo(0, 0); return; }
+    if (act === "cek-result") { if (a.disabled) return; S.cek.stage = "hasil"; renderCek(); window.scrollTo(0, 0); return; }
+    if (act === "cek-reset") { S.cek = { stage: "pilih", acts: [], ans: {}, all: false }; renderCek(); window.scrollTo(0, 0); return; }
+    if (act === "cek-copy") {
+      var rl = cekRules(), txt = cekSummary(rl, cekItems(rl));
+      try { navigator.clipboard.writeText(txt).then(function () { toast("Ringkasan disalin"); }, function () { toast("Tidak bisa menyalin, coba lagi"); }); } catch (err) { toast("Tidak bisa menyalin"); }
+      return;
+    }
+    if (act === "quiz-save") { S.quiz.save = ""; saveQuiz(); renderQuiz(); return; }
+    if (act === "quiz-copy") {
+      try { navigator.clipboard.writeText(quizSummary()).then(function () { toast("Ringkasan disalin"); }, function () { toast("Tidak bisa menyalin, coba lagi"); }); } catch (err2) { toast("Tidak bisa menyalin"); }
+      return;
+    }
+    if (act === "hasil-reload") { renderHasil(); return; }
+    if (act === "hasil-copy") {
+      var tsv = ["Nama\tPerusahaan\tPosisi\tSkor\tTotal\tPersen\tPercobaan\tTerakhir\tAturan perlu dipelajari"].concat(HASIL.map(function (r) {
+        return [r.nama, r.perusahaan, r.posisi, r.skor, r.total, r.persen, r.percobaan, fmtWaktu(r.waktu), (r.salahAturan || []).join(",")].map(function (v) { return String(v == null ? "" : v).replace(/[\t\r\n]+/g, " "); }).join("\t");
+      })).join("\n");
+      try { navigator.clipboard.writeText(tsv).then(function () { toast("Tabel disalin, tempel ke Excel"); }, function () { toast("Tidak bisa menyalin, coba lagi"); }); } catch (err3) { toast("Tidak bisa menyalin"); }
+      return;
+    }
+    if (a.getAttribute("data-act") === "quiz-finish") {
+      if (S.quiz.picks[S.quiz.i] === undefined) return;
+      S.quiz.i++; renderQuiz(); window.scrollTo(0, 0); saveQuiz(); return;
+    }
+    if (a.getAttribute("data-act") === "quiz-next") { S.quiz.i++; renderQuiz(); window.scrollTo(0, 0); if (S.quiz.i >= D.kuis.length) saveQuiz(); }
+    if (a.getAttribute("data-act") === "quiz-reset") { S.quiz = { i: 0, picks: [], save: "" }; renderQuiz(); window.scrollTo(0, 0); }
+  });
+  app.addEventListener("change", function (e) {
+    if (e.target && e.target.id === "f-per") { var o = byId("f-per-lain"); if (o) { o.hidden = e.target.value !== "__lain"; if (!o.hidden) o.focus(); } }
+  });
+  app.addEventListener("submit", function (e) {
+    var f = e.target.closest("[data-form=quiz-profile]");
+    if (!f) return;
+    e.preventDefault();
+    var v = function (n) { return String(f.elements[n].value || "").replace(/\s+/g, " ").trim(); };
+    var per = v("perusahaan"); if (per === "__lain") per = v("perusahaan_lain");
+    var p = { nama: v("nama"), perusahaan: per, posisi: v("posisi") };
+    if (!p.nama || !p.perusahaan || !p.posisi) { toast("Lengkapi nama, perusahaan, dan posisi"); return; }
+    PROF = p; S.quiz = { i: 0, picks: [], save: "" };
+    renderQuiz(); window.scrollTo(0, 0);
+  });
+  window.addEventListener("hashchange", route);
+
+  /* ---------- mulai ---------- */
+  function start(saved) {
+    if (saved && typeof saved === "object") {
+      ["q", "sq", "sjenis"].forEach(function (k) { if (typeof saved[k] === "string") S[k] = saved[k]; });
+      if (saved.quiz && typeof saved.quiz.i === "number" && Array.isArray(saved.quiz.picks)) S.quiz = saved.quiz;
+      if (saved.cek && typeof saved.cek.stage === "string" && Array.isArray(saved.cek.acts) && saved.cek.ans && typeof saved.cek.ans === "object") S.cek = saved.cek;
+    }
+    byId("foot-meta").textContent = "Mengacu pada " + D.meta.dok + " Rev " + D.meta.rev + ", berlaku " + D.meta.berlaku + ". " + D.meta.status + ". Dikelola oleh " + D.meta.pengelola + ".";
+    initDb();
+    route();
+    if (window.claude && window.claude.hot && window.claude.hot.snapshot) {
+      window.claude.hot.snapshot(function () { return S; });
+    }
+  }
+  if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start);
+  else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+})();
+
+</script>
+<script>document.querySelectorAll('img[data-logo]').forEach(function(i){var L=window.__GSR_LOGO||{};if(L[i.dataset.logo])i.src=L[i.dataset.logo];});</script>
+</body>
+</html>
